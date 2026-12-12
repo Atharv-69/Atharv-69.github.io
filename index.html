@@ -192,11 +192,11 @@
               <span class="credential-pill__badge">View</span>
             </button>
             <button class="credential-pill" type="button" data-cert="gec-bikaner">
-              <span class="credential-pill__title">GEC Bikaner Recognition</span>
+              <span class="credential-pill__title">GEC Bikaner &amp; 2&times; NPTEL Star</span>
               <span class="credential-pill__badge">View</span>
             </button>
             <button class="credential-pill" type="button" data-cert="certifications">
-              <span class="credential-pill__title">NPTEL &amp; Coursera Certified (9)</span>
+              <span class="credential-pill__title">Certificates &amp; Proofs (14)</span>
               <span class="credential-pill__badge">View</span>
             </button>
           </div>
@@ -241,10 +241,26 @@
               <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="ai">AI &amp; Computer Vision</button>
               <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="design">Simulation &amp; 3D CAD</button>
             </div>
-            <span class="section-hint">Drag or click a side card to focus</span>
+            <div class="view-toggle" role="group" aria-label="Switch project layout">
+              <button class="view-toggle__btn is-active" type="button" data-project-view="carousel" aria-label="3D Carousel view" title="3D Carousel view" aria-pressed="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="4" width="12" height="16" rx="2" />
+                  <path d="M2 7v10" />
+                  <path d="M22 7v10" />
+                </svg>
+              </button>
+              <button class="view-toggle__btn" type="button" data-project-view="grid" aria-label="Grid view" title="Grid view" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="4" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <!-- Spatial 3D Carousel (Primary Showcase) -->
+          <!-- Spatial 3D Carousel (Default Showcase) -->
           <div id="projects-carousel" class="spatial-carousel">
             <div class="spatial-carousel__viewport" tabindex="0" aria-label="3D project carousel — use left and right arrow keys or drag to browse">
               <div id="carousel-track" class="spatial-carousel__track"></div>
@@ -257,6 +273,9 @@
               <button id="carousel-next" class="pill-btn" type="button" aria-label="Next project">Next &rarr;</button>
             </div>
           </div>
+
+          <!-- Grid View (Toggled via icon button) -->
+          <div id="projects-grid" class="projects-grid" hidden></div>
         </div>
       </section>
 
@@ -590,7 +609,7 @@
             <button id="modal-next-project" class="pill-btn" type="button" aria-label="Next project architecture">Next &rarr;</button>
           </div>
           <div class="modal-footer-actions">
-            <a class="pill-btn pill-btn--accent" href="https://github.com/Atharv-69" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
+            <a id="project-modal-repo" class="pill-btn pill-btn--accent" href="https://github.com/Atharv-69" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
             <a class="pill-btn" href="#contact" data-close-modal>Discuss this project</a>
           </div>
         </div>
@@ -608,13 +627,42 @@
       <p id="cert-modal-meta" class="cert-meta"></p>
       <p id="cert-modal-desc" class="cert-desc"></p>
       <ul id="cert-modal-points" class="cert-points"></ul>
+
+      <div id="cert-proof-section" class="cert-proof-section" hidden>
+        <p class="cert-proof-label">Select a certificate below to view the proof directly:</p>
+        <div id="cert-proof-pills" class="cert-proof-pills"></div>
+        <div id="cert-proof-viewer" class="cert-proof-viewer" hidden></div>
+      </div>
+
       <div class="cert-modal-panel__footer">
+        <a id="cert-drive-link" class="pill-btn" href="https://drive.google.com/drive/folders/1HKdfVrPZ0YUi7do05Kct_CpVnqLmh3Po?usp=sharing" target="_blank" rel="noopener noreferrer" hidden>Open Drive Folder</a>
         <button class="pill-btn pill-btn--accent" type="button" data-close-modal>Done</button>
       </div>
     </div>
   </div>
 
-  <script type="module" src="scene3d.js?v=15"></script>
-  <script src="script.js?v=15"></script>
+  <!-- Resume Direct Viewer & Download Modal -->
+  <div id="resume-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="resume-modal-panel" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close resume viewer">&times;</button>
+      <div class="resume-modal-head">
+        <div>
+          <span class="cert-badge">Curriculum Vitae &middot; PDF</span>
+          <h3 id="resume-modal-title">Atharv Patel &mdash; Resume</h3>
+        </div>
+        <div class="resume-modal-actions">
+          <a class="pill-btn pill-btn--accent" href="assets/Atharv_Patel_Resume.pdf" download="Atharv_Patel_Resume.pdf">Download PDF</a>
+          <a class="pill-btn" href="assets/Atharv_Patel_Resume.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
+        </div>
+      </div>
+      <div class="resume-frame-wrap">
+        <iframe id="resume-pdf-frame" class="resume-frame" title="Atharv Patel Resume PDF" src=""></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="scene3d.js?v=16"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>

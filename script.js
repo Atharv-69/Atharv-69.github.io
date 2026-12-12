@@ -6,16 +6,49 @@
   /* ------------------------------------------------------------------------
      Verified Portfolio Data (strictly grounded in supplied PDF resume)
      ------------------------------------------------------------------------ */
-  const PROJECT_ORDER = ["resumetailor", "rover", "yolov5", "agenthire", "ros2", "cad"];
+  const PROJECT_ORDER = ["rover", "resumetailor", "yolov5", "smartemail", "ros2", "cad"];
+
+  const DRIVE_CERTS_URL = "https://drive.google.com/drive/folders/1HKdfVrPZ0YUi7do05Kct_CpVnqLmh3Po?usp=sharing";
 
   const PROJECTS = {
+    rover: {
+      kicker: "Patent Filed · Robotics / Embedded",
+      badge: "Patent Filed",
+      isPatent: true,
+      title: "Autonomous Agricultural Fertilizer Rover (Patent Filed)",
+      category: "robotics",
+      img: "assets/project-fertilizer-rover.jpg",
+      alt: "Autonomous Agricultural Fertilizer Rover studio render showing Pixhawk, GPS mast and LiDAR scan rings",
+      desc: "Patent-filed autonomous agricultural rover integrating Pixhawk, ArduPilot, GPS/IMU and LiDAR-related sensing—validated through field testing of waypoint-based movement and mission-planning workflows.",
+      highlights: [
+        "Patent Filed",
+        "Pixhawk + ArduPilot",
+        "GPS / IMU Fusion",
+        "LiDAR Sensing",
+        "Waypoint Field Testing"
+      ],
+      tags: ["Patent Filed", "Pixhawk", "ArduPilot", "GPS / IMU", "LiDAR"],
+      features: [
+        "Delivered an autonomous rover concept, validated through field testing of waypoint-based movement, by integrating Pixhawk, ArduPilot, GPS/IMU and LiDAR sensing.",
+        "Enabled autonomous field navigation by developing navigation and mission-planning workflows for waypoint-based movement.",
+        "Initiative associated with Krashak Innovative Solutions and R&D grant planning."
+      ],
+      architecture: [
+        "Flight / Rover Controller: Pixhawk running ArduPilot firmware.",
+        "Positioning & Attitude: GPS receiver paired with onboard IMU telemetry.",
+        "Perception Layer: LiDAR-related sensing for terrain/obstacle awareness.",
+        "Mechanical & Actuation: Custom rover chassis and fertilizer-application subsystem."
+      ]
+    },
     resumetailor: {
       kicker: "Open-Source Web App · AI / FastAPI",
+      badge: "Open Source",
+      repo: "https://github.com/Atharv-69/resume-tailoring",
       title: "AI Resume Tailor",
       category: "ai",
       img: "assets/project-resume-tailor.jpg",
       alt: "AI Resume Tailor dark glassmorphic web application interface showing ATS keyword matching and one-page PDF/DOCX export",
-      desc: "Built a web application that tailors a master resume to a supplied job description and generates a one-page resume and cover letter in PDF and DOCX formats.",
+      desc: "Built an open-source web application that tailors a master resume to a supplied job description and generates a one-page resume and cover letter in PDF and DOCX formats.",
       highlights: [
         "One-Page PDF & DOCX",
         "Evidence-Based ATS Match",
@@ -36,36 +69,9 @@
         "Privacy & Integrity: Evidence-only skill matching with zero on-disk file persistence."
       ]
     },
-    rover: {
-      kicker: "Featured · Robotics / Embedded",
-      title: "Autonomous Agricultural Fertilizer Rover",
-      category: "robotics",
-      img: "assets/project-fertilizer-rover.jpg",
-      alt: "Autonomous Agricultural Fertilizer Rover studio render showing Pixhawk, GPS mast and LiDAR scan rings",
-      desc: "Contributed to an autonomous agricultural rover concept integrating Pixhawk, ArduPilot, GPS/IMU and LiDAR-related sensing. Worked on navigation and mission-planning workflows and supported waypoint-based field testing.",
-      highlights: [
-        "Patent Filed",
-        "Pixhawk + ArduPilot",
-        "GPS / IMU Fusion",
-        "LiDAR Sensing",
-        "Waypoint Field Testing"
-      ],
-      tags: ["Pixhawk", "ArduPilot", "GPS / IMU", "LiDAR", "Patent Filed"],
-      features: [
-        "Autonomous waypoint navigation and mission-planning workflow configuration.",
-        "Integration of GPS/IMU localization with LiDAR-related obstacle/environment sensing.",
-        "Field-level waypoint testing and hardware-software validation across rover iterations.",
-        "Initiative associated with Krashak Innovative Solutions and R&D planning."
-      ],
-      architecture: [
-        "Flight / Rover Controller: Pixhawk running ArduPilot firmware.",
-        "Positioning & Attitude: GPS receiver paired with onboard IMU telemetry.",
-        "Perception Layer: LiDAR-related sensing for terrain/obstacle awareness.",
-        "Mechanical & Actuation: Custom rover chassis and fertilizer-application subsystem."
-      ]
-    },
     yolov5: {
       kicker: "Computer Vision / Edge AI",
+      badge: "Edge AI",
       title: "YOLOv5 Computer-Vision & Edge Detection",
       category: "ai robotics",
       img: "assets/project-yolov5-edge.jpg",
@@ -90,34 +96,37 @@
         "Integration Path: Designed to pair visual perception with embedded robotics."
       ]
     },
-    agenthire: {
-      kicker: "AI Application Concept",
-      title: "AgentHire AI — Candidate Matching",
+    smartemail: {
+      kicker: "Self-Hosted AI SaaS · Local Ollama",
+      badge: "Local LLM SaaS",
+      repo: "https://github.com/Atharv-69/Smart-email-assistant",
+      title: "Smart Email Assistant",
       category: "ai",
-      img: "assets/project-agenthire-ai.jpg",
-      alt: "AgentHire AI dark glassmorphic candidate matching UI mockup",
-      desc: "Worked on a candidate-screening concept that processes candidate profiles and job descriptions for relevance scoring, exploring embedding-based comparisons and ranking.",
+      img: "assets/project-smart-email-assistant.jpg",
+      alt: "Smart Email Assistant dark glassmorphic local SaaS email co-pilot interface with readability score and Ollama badge",
+      desc: "A self-hosted SaaS email co-pilot automating email drafting, rewriting, summarizing, and translation across 10+ languages using a FastAPI backend, React (TypeScript + Tailwind CSS) frontend, SQLite history, and local Ollama LLMs with zero paid cloud APIs.",
       highlights: [
-        "Semantic Embeddings",
-        "Profile-to-JD Scoring",
-        "Ranked Shortlisting",
-        "Python Backend"
+        "100% Local Ollama LLMs",
+        "FastAPI + React TS",
+        "6-Style Rewrite & Tone",
+        "PDF / DOCX / TXT Export"
       ],
-      tags: ["Python", "Candidate Matching", "Embeddings"],
+      tags: ["FastAPI", "React", "TypeScript", "Tailwind CSS", "Ollama", "SQLite", "Docker"],
       features: [
-        "Structured ingestion of candidate resumes/profiles alongside job descriptions.",
-        "Embedding-based semantic similarity comparison beyond exact keyword matching.",
-        "Relevance scoring and candidate ranking workflow for faster screening review."
+        "AI Email & Reply generators with recipient/context forms, 6-style rewriter, tone converter, real-time grammar optimization, and ranked subject-line scoring.",
+        "Bullet-point email summarizer extracting action items and deadlines, scenario follow-up builder, 10+ language translation, and 10 predefined professional templates.",
+        "Readability (Flesch-Kincaid), reading-time, and spam-keyword analysis plus .txt, .pdf, and .docx export and SQLite local history with favorites."
       ],
       architecture: [
-        "Input Layer: Parsing candidate profiles and role requirement text.",
-        "Vector Representation: Embedding generation for skills, experience, and JDs.",
-        "Scoring Engine: Similarity computation and ranked relevance output in Python.",
-        "Application Concept: Designed for structured recruiter/hiring evaluation."
+        "Frontend Client: React (Vite + Tailwind CSS, TypeScript) communicating over REST (Docker port 3000 / dev port 5173).",
+        "Backend API: Python FastAPI + Uvicorn + SQLAlchemy on port 8000 with Swagger docs.",
+        "Local AI Engine: Self-hosted Ollama on port 11434 running llama3.2:3b, qwen2.5:3b, or phi3:mini.",
+        "Persistence & Deployment: SQLite database via SQLAlchemy and Docker Compose multi-service orchestration."
       ]
     },
     ros2: {
       kicker: "Robotics Simulation",
+      badge: "Simulation",
       title: "ROS 2 & Robot Description Exploration",
       category: "design robotics",
       img: "assets/project-ros2-gazebo.jpg",
@@ -143,6 +152,7 @@
     },
     cad: {
       kicker: "Engineering Design",
+      badge: "3D / CAD",
       title: "3D & CAD Design Work",
       category: "design",
       img: "assets/project-cad-design.jpg",
@@ -167,6 +177,23 @@
       ]
     }
   };
+
+  const CERTIFICATE_PROOFS = [
+    { label: "NPTEL – Machine Learning", file: "Introduction To Machine Learning - IITKGP.pdf", type: "pdf" },
+    { label: "NPTEL – Deep Learning for Visual Computing", file: "Deep Learning For Visual Computing.pdf", type: "pdf" },
+    { label: "NPTEL – Robotics", file: "Robotics.pdf", type: "pdf" },
+    { label: "NPTEL – Drone Systems & Control", file: "Drone Systems and Control.pdf", type: "pdf" },
+    { label: "Coursera – Deep Learning Specialization", file: "Deep Learning Coursera.pdf", type: "pdf" },
+    { label: "NPTEL Believer Star", file: "NPTEL BELIEVERS.jpg", type: "img" },
+    { label: "NPTEL Motivated Learner Star", file: "NPTELSS1260101272.jpg", type: "img" },
+    { label: "Microrobotics", file: "Microrobotics.pdf", type: "pdf" },
+    { label: "Digital Land Surveying & Mapping", file: "Digital Land Surveying and Mapping (DLS&M).pdf", type: "pdf" },
+    { label: "Remote Sensing Principles", file: "Remote Sensing_ Principles and Applications.pdf", type: "pdf" },
+    { label: "Decarbonization of Buildings", file: "Architectural Approaches to Decarbonization of Buildings.pdf", type: "pdf" },
+    { label: "NIT Hamirpur Workshop (2024)", file: "nit_hamirpur_workshop_2024.pdf", type: "pdf" },
+    { label: "ML Training & Internship", file: "training and internship ml.pdf", type: "pdf" },
+    { label: "Rover & Drones Workshop", file: "workshop on rover and drones.jpg", type: "img" }
+  ];
 
   const CREDENTIALS = {
     acehack: {
@@ -202,31 +229,27 @@
       ]
     },
     "gec-bikaner": {
-      badge: "Institutional Honor",
-      title: "Government Engineering College Bikaner Recognition",
+      badge: "Institutional Honor & NPTEL Stars",
+      title: "GEC Bikaner Recognition & 2× NPTEL Star",
       meta: "B.Tech Civil Engineering · Expected 2027 · CGPA 7.7/10",
-      desc: "Recognized by Government Engineering College Bikaner for innovation in robotics and autonomous-systems integration.",
+      desc: "Recognized by Government Engineering College Bikaner for innovation in robotics and autonomous-systems integration, alongside 2-time NPTEL Star honors.",
       points: [
-        "Bridged civil engineering coursework with multidisciplinary hardware, robotics, and AI prototyping.",
-        "Maintained a 7.7/10 CGPA (Class XII: 81%, Class X: 93%) while serving as CTO at Krashak Innovative Solutions."
+        "2-time NPTEL Star: NPTEL Believer and NPTEL Motivated Learner.",
+        "Class XII: Mary Gardiner Convent School (2023, 81%) · Class X: City Montessori School (2021, 93%).",
+        "Maintained a 7.7/10 CGPA while serving as CTO at Krashak Innovative Solutions."
       ]
     },
     certifications: {
-      badge: "9 Verified Certifications",
-      title: "NPTEL, Coursera & Technical Certifications",
-      meta: "AI/ML, Visual Computing, Drones, Robotics & Civil Geomatics",
-      desc: "Completed 9 structured technical certifications spanning artificial intelligence, robotics, aerial systems, and engineering mapping.",
+      badge: "14 Verified Certificate Proofs",
+      title: "Certifications, NPTEL Stars & Workshop Proofs",
+      meta: "View directly below or open the Google Drive folder",
+      desc: "All verified certificates from NPTEL, Coursera, workshops, and technical training are archived locally for instant preview right here on the site.",
       points: [
-        "NPTEL – Machine Learning",
-        "NPTEL – Deep Learning for Visual Computing",
-        "NPTEL – Drone Systems & Control",
-        "NPTEL – Robotics",
-        "Coursera – Deep Learning Specialization",
-        "Architectural Approaches of Decarbonization of Building",
-        "Digital Land Surveying and Mapping",
-        "Remote Sensing Principles and Mapping",
-        "Microrobotics"
-      ]
+        "NPTEL: Machine Learning, Deep Learning for Visual Computing, Robotics, Drone Systems & Control, Microrobotics.",
+        "Coursera: Deep Learning Specialization · NPTEL Stars: Believer & Motivated Learner.",
+        "Civil & Mapping: Digital Land Surveying & Mapping, Remote Sensing Principles, Decarbonization of Buildings."
+      ],
+      showProofs: true
     }
   };
 
@@ -289,6 +312,9 @@
      3. Project Filtering + Spatial 3D Carousel (Primary Showcase)
      ------------------------------------------------------------------------ */
   const filterButtons = document.querySelectorAll(".filter-pill");
+  const viewToggleBtns = document.querySelectorAll(".view-toggle__btn");
+  const projectsCarousel = document.getElementById("projects-carousel");
+  const projectsGrid = document.getElementById("projects-grid");
   const carouselViewport = document.querySelector(".spatial-carousel__viewport");
   const carouselTrack = document.getElementById("carousel-track");
   const carouselDots = document.getElementById("carousel-dots");
@@ -298,8 +324,48 @@
   const carouselInspect = document.getElementById("carousel-inspect");
 
   let activeFilter = "all";
+  let activeProjectView = "carousel";
   let carouselKeys = [...PROJECT_ORDER];
   let carouselIndex = 0;
+
+  const renderProjectsGrid = () => {
+    if (!projectsGrid) return;
+    projectsGrid.innerHTML = carouselKeys
+      .map((key) => {
+        const p = PROJECTS[key];
+        const badgeClass = p.isPatent ? "grid-card__badge grid-card__badge--patent" : "grid-card__badge";
+        const badgeHtml = p.badge ? `<span class="${badgeClass}">${p.badge}</span>` : "";
+        const tagsHtml = p.tags.slice(0, 5).map((t) => `<span class="tech-tag">${t}</span>`).join("");
+        const repoLinkHtml = p.repo
+          ? `<a class="grid-card__btn" href="${p.repo}" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>`
+          : "";
+        return `
+          <article class="grid-card ${p.isPatent ? "grid-card--patent" : ""}" data-grid-key="${key}">
+            <button class="grid-card__media" type="button" data-grid-inspect="${key}" aria-label="Inspect ${p.title} architecture">
+              <img src="${p.img}" alt="${p.alt}" />
+              ${badgeHtml}
+            </button>
+            <div class="grid-card__body">
+              <p class="grid-card__kicker">${p.kicker}</p>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+              <div class="tech-tags">${tagsHtml}</div>
+              <div class="grid-card__footer">
+                <button class="grid-card__btn" type="button" data-grid-inspect="${key}">Architecture &nearr;</button>
+                ${repoLinkHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    projectsGrid.querySelectorAll("[data-grid-inspect]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openProjectModal(btn.dataset.gridInspect, btn);
+      });
+    });
+  };
 
   const updateCarouselLayout = () => {
     if (!carouselTrack) return;
@@ -352,10 +418,13 @@
     carouselTrack.innerHTML = carouselKeys
       .map((key, idx) => {
         const p = PROJECTS[key];
+        const badgeClass = p.isPatent ? "carousel-slide__badge carousel-slide__badge--patent" : "carousel-slide__badge";
+        const badgeHtml = p.badge ? `<span class="${badgeClass}">${p.badge}</span>` : "";
         const tagsHtml = p.tags.slice(0, 4).map((t) => `<span class="tech-tag">${t}</span>`).join("");
         return `
           <article class="carousel-slide" data-slide-idx="${idx}" data-slide-key="${key}">
             <div class="carousel-slide__media">
+              ${badgeHtml}
               <img class="carousel-slide__img" src="${p.img}" alt="${p.alt}" draggable="false" />
             </div>
             <div class="carousel-slide__body">
@@ -396,7 +465,22 @@
     });
 
     updateCarouselLayout();
+    renderProjectsGrid();
   };
+
+  viewToggleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeProjectView = btn.dataset.projectView;
+      const isGrid = activeProjectView === "grid";
+      viewToggleBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      if (projectsCarousel) projectsCarousel.hidden = isGrid;
+      if (projectsGrid) projectsGrid.hidden = !isGrid;
+    });
+  });
 
   let dragStartX = 0;
   let isCarouselDragging = false;
@@ -550,6 +634,12 @@
     if (modalProjectCounter) {
       modalProjectCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
     }
+
+    const modalRepoLink = document.getElementById("project-modal-repo");
+    if (modalRepoLink) {
+      modalRepoLink.href = data.repo || "https://github.com/Atharv-69";
+      modalRepoLink.textContent = data.repo ? "View Repository on GitHub" : "View GitHub Profile";
+    }
   };
 
   function openProjectModal(key, trigger) {
@@ -664,6 +754,22 @@
   });
 
   const certModal = document.getElementById("cert-modal");
+  const certProofSection = document.getElementById("cert-proof-section");
+  const certProofPills = document.getElementById("cert-proof-pills");
+  const certProofViewer = document.getElementById("cert-proof-viewer");
+  const certDriveLink = document.getElementById("cert-drive-link");
+
+  const showCertificateProof = (proof) => {
+    if (!certProofViewer || !proof) return;
+    const fileUrl = `assets/certificates/${encodeURIComponent(proof.file)}`;
+    certProofViewer.hidden = false;
+    if (proof.type === "img") {
+      certProofViewer.innerHTML = `<img class="cert-proof-img" src="${fileUrl}" alt="${proof.label}" />`;
+    } else {
+      certProofViewer.innerHTML = `<iframe class="cert-proof-frame" src="${fileUrl}" title="${proof.label}"></iframe>`;
+    }
+  };
+
   document.querySelectorAll("[data-cert]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const data = CREDENTIALS[btn.dataset.cert];
@@ -675,6 +781,33 @@
       document.getElementById("cert-modal-points").innerHTML = data.points
         .map((p) => `<li>${p}</li>`)
         .join("");
+
+      if (certProofSection && certProofPills && certProofViewer) {
+        if (data.showProofs) {
+          certProofSection.hidden = false;
+          if (certDriveLink) {
+            certDriveLink.href = DRIVE_CERTS_URL;
+            certDriveLink.hidden = false;
+          }
+          certProofPills.innerHTML = CERTIFICATE_PROOFS
+            .map((proof, idx) => `<button class="cert-proof-pill ${idx === 0 ? "is-active" : ""}" type="button" data-proof-idx="${idx}">${proof.label}</button>`)
+            .join("");
+          showCertificateProof(CERTIFICATE_PROOFS[0]);
+          certProofPills.querySelectorAll(".cert-proof-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+              const p = CERTIFICATE_PROOFS[Number(pill.dataset.proofIdx)];
+              certProofPills.querySelectorAll(".cert-proof-pill").forEach((el) => el.classList.toggle("is-active", el === pill));
+              showCertificateProof(p);
+            });
+          });
+        } else {
+          certProofSection.hidden = true;
+          certProofViewer.hidden = true;
+          certProofViewer.innerHTML = "";
+          if (certDriveLink) certDriveLink.hidden = true;
+        }
+      }
+
       openModal(certModal, btn);
     });
   });
@@ -1105,18 +1238,17 @@
   const contactDetails = document.getElementById("contact-details");
   const formFeedback = document.getElementById("form-feedback");
 
+  const resumeModal = document.getElementById("resume-modal");
+  const resumePdfFrame = document.getElementById("resume-pdf-frame");
+
   document.querySelectorAll(".js-request-resume").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (contactType) contactType.value = "Resume Request";
-      if (contactDetails) {
-        contactDetails.value = "Hi Atharv, I would like to request your latest resume for an upcoming engineering role.";
+      if (resumeModal && resumePdfFrame) {
+        if (!resumePdfFrame.getAttribute("src")) {
+          resumePdfFrame.setAttribute("src", "assets/Atharv_Patel_Resume.pdf");
+        }
+        openModal(resumeModal, btn);
       }
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: "smooth" });
-      }
-      setTimeout(() => {
-        if (contactName) contactName.focus({ preventScroll: true });
-      }, 450);
     });
   });
 
