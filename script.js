@@ -12,126 +12,188 @@
 
   const PROJECTS = {
     rover: {
+      featured: true,
       kicker: "Patent Filed · Robotics / Embedded",
-      badge: "Patent Filed",
+      status: "Patent Filed",
       isPatent: true,
-      title: "Autonomous Agricultural Fertilizer Rover (Patent Filed)",
+      title: "Autonomous Agricultural Fertilizer Rover",
       category: "robotics",
-      img: "assets/project-fertilizer-rover.jpg",
-      alt: "Autonomous agricultural fertilizer rover chassis with Pixhawk flight controller, GPS mast, and LiDAR mounted on the front",
-      desc: "Patent-filed autonomous agricultural rover integrating Pixhawk, ArduPilot, GPS/IMU and LiDAR-related sensing—validated through field testing of waypoint-based movement and mission-planning workflows.",
+      img: "assets/projects/fertilizer-rover.webp",
+      width: 720,
+      height: 483,
+      imageAlt: "Autonomous agricultural fertilizer rover chassis with Pixhawk flight controller, GPS mast, and LiDAR mounted on the front",
+      problem: "Hand-spreading fertilizer is slow and uneven on small farms.",
+      built: "Waypoint mission navigation on Pixhawk and ArduPilot with GPS/IMU, LiDAR sensing, and custom rover chassis.",
+      result: "Patent application 202511110757 filed 13/11/2025 (FER completed, examination undergoing); validated across field waypoint runs.",
+      role: "Chief Technology Officer, Krashak Innovative Solutions",
+      stack: ["Pixhawk", "ArduPilot", "Python", "GPS / IMU", "LiDAR", "Fusion 360"],
+      links: {
+        repo: null,
+        demo: null,
+        writeup: "proof.html#patent"
+      },
+      desc: "Autonomous agricultural rover integrating Pixhawk, ArduPilot, GPS/IMU, and LiDAR sensing—validated through field testing of waypoint-based navigation.",
       highlights: [
-        "Patent Filed",
+        "App. No. 202511110757",
         "Pixhawk + ArduPilot",
         "GPS / IMU Fusion",
         "LiDAR Sensing",
-        "Waypoint Field Testing"
+        "Field Waypoint Runs"
       ],
-      tags: ["Patent Filed", "Pixhawk", "ArduPilot", "GPS / IMU", "LiDAR"],
+      tags: ["Pixhawk", "ArduPilot", "GPS / IMU", "LiDAR", "Fusion 360"],
       features: [
-        "Delivered an autonomous rover concept, validated through field testing of waypoint-based movement, by integrating Pixhawk, ArduPilot, GPS/IMU and LiDAR sensing.",
-        "Enabled autonomous field navigation by developing navigation and mission-planning workflows for waypoint-based movement.",
-        "Initiative associated with Krashak Innovative Solutions and R&D grant planning."
+        "Delivered an autonomous rover validated through field testing of waypoint-based movement with Pixhawk, ArduPilot, GPS/IMU, and LiDAR sensing.",
+        "Engineered mission-planning and navigation workflows for repeatable field traversal and fertilizer dispensing.",
+        "Patent filed 13/11/2025 by Krashak Innovative Solutions (FER done, examination ongoing)."
       ],
       architecture: [
         "Flight / Rover Controller: Pixhawk running ArduPilot firmware.",
         "Positioning & Attitude: GPS receiver paired with onboard IMU telemetry.",
-        "Perception Layer: LiDAR-related sensing for terrain/obstacle awareness.",
+        "Perception Layer: LiDAR-based obstacle and terrain awareness.",
         "Mechanical & Actuation: Custom rover chassis and fertilizer-application subsystem."
       ]
     },
     resumetailor: {
+      featured: true,
       kicker: "Open-Source Web App · AI / FastAPI",
-      badge: "Open Source",
-      repo: "https://github.com/Atharv-69/resume-tailoring",
+      status: "Open Source",
       title: "AI Resume Tailor",
       category: "ai",
-      img: "assets/project-resume-tailor.jpg",
-      alt: "AI Resume Tailor dark glassmorphic web application interface showing ATS keyword matching and one-page PDF/DOCX export",
-      desc: "Built an open-source web application that tailors a master resume to a supplied job description and generates a one-page resume and cover letter in PDF and DOCX formats.",
+      img: "assets/projects/resume-tailor.webp",
+      width: 720,
+      height: 375,
+      imageAlt: "AI Resume Tailor web app screenshot showing master resume upload and job description matcher",
+      problem: "Manual resume tailoring wastes time and encourages keyword fabrication.",
+      built: "Python and FastAPI app tailoring resumes into one-page PDF and DOCX files with evidence-only ATS matching.",
+      result: "Flags unsupported job-description skills instead of inventing experience, while cloning DOCX XML formatting.",
+      role: "Sole Developer (Open Source)",
+      stack: ["Python", "FastAPI", "JavaScript", "PyMuPDF", "ReportLab", "DOCX"],
+      links: {
+        repo: "https://github.com/Atharv-69/resume-tailoring",
+        demo: null,
+        writeup: "proof.html#resumetailor"
+      },
+      desc: "Open-source FastAPI application that tailors a master resume to any job description and outputs a fitted one-page PDF/DOCX resume and cover letter.",
       highlights: [
-        "One-Page PDF & DOCX",
-        "Evidence-Based ATS Match",
+        "1-Page PDF & DOCX",
+        "Evidence-Based ATS Check",
         "DOCX XML Style Cloning",
         "In-Memory Processing"
       ],
-      tags: ["Python", "FastAPI", "Vanilla JS", "PyMuPDF", "ReportLab", "DOCX"],
+      tags: ["Python", "FastAPI", "JavaScript", "PyMuPDF", "ReportLab"],
       features: [
-        "Implemented domain filtering and evidence-based ATS matching that flags job-description skills not supported by the source resume rather than fabricating skills or experience.",
-        "Developed a custom-template workflow supporting default ATS or user-uploaded PDF/DOCX templates, including one-column and two-column sidebar layouts and configurable section ordering.",
-        "Implemented DOCX XML style cloning and an automated PDF fit loop using PyMuPDF and ReportLab to preserve formatting while fitting the resume to one page.",
-        "Designed in-memory file processing without storing uploaded files on disk."
+        "Evidence-based ATS matching flags unsupported job-description skills rather than fabricating experience.",
+        "Supports built-in one- and two-column ATS templates or user-uploaded PDF/DOCX custom layouts.",
+        "Automated one-page PDF fit loop via PyMuPDF and ReportLab with in-memory processing."
       ],
       architecture: [
         "Backend API: Python and FastAPI orchestrating JD parsing, tailoring, and document export.",
-        "Frontend Workflow: Vanilla JavaScript interface supporting default ATS and custom uploaded templates.",
+        "Frontend Workflow: Browser interface for master resume upload and JD tailoring.",
         "Document Engine: PyMuPDF & ReportLab automated one-page fit loop plus DOCX XML style cloning.",
-        "Privacy & Integrity: Evidence-only skill matching with zero on-disk file persistence."
+        "Privacy & Integrity: Evidence-only skill matching with zero on-disk persistence."
       ]
     },
     yolov5: {
+      featured: true,
       kicker: "Computer Vision / Edge AI",
-      badge: "Edge AI",
+      status: "Edge Vision",
       title: "YOLOv5 Computer-Vision & Edge Detection",
       category: "ai robotics",
-      img: "assets/project-yolov5-edge.jpg",
-      alt: "YOLOv5 Computer-Vision and Edge Detection setup on Raspberry Pi with bounding-box overlay",
-      desc: "Worked with YOLOv5 and OpenCV for object-detection workflows and explored deployment on Raspberry Pi, focusing on inference under resource-constrained hardware conditions.",
+      img: "assets/projects/yolov5-edge.webp",
+      width: 720,
+      height: 483,
+      imageAlt: "YOLOv5 object detection setup running on a Raspberry Pi 4 single-board computer with camera module",
+      problem: "Real-time object detection degrades on resource-limited single-board hardware.",
+      built: "YOLOv5 and OpenCV camera capture and detection pipeline profiled directly on Raspberry Pi 4.",
+      result: "Documented CPU/memory inference bottlenecks for embedded computer-vision workloads on Raspberry Pi hardware.",
+      role: "Computer Vision & Embedded Developer",
+      stack: ["Python", "YOLOv5", "OpenCV", "Raspberry Pi 4"],
+      links: {
+        repo: null,
+        demo: null,
+        writeup: null
+      },
+      desc: "Developed YOLOv5 and OpenCV object-detection workflows and evaluated edge inference constraints on Raspberry Pi 4.",
       highlights: [
         "YOLOv5 Object Detection",
         "OpenCV Frame Pipeline",
-        "Raspberry Pi Deployment",
-        "Edge Resource Optimization"
+        "Raspberry Pi 4 Target",
+        "Edge Compute Analysis"
       ],
-      tags: ["Python", "YOLOv5", "OpenCV", "Raspberry Pi"],
+      tags: ["Python", "YOLOv5", "OpenCV", "Raspberry Pi 4"],
       features: [
         "End-to-end camera capture and object-detection workflow in Python and OpenCV.",
-        "Exploration of model inference constraints on Raspberry Pi 4 single-board hardware.",
-        "Bounding-box visualization and detection post-processing for real-world scenes."
+        "Evaluated model inference constraints on Raspberry Pi 4 single-board hardware.",
+        "Bounding-box visualization and detection post-processing for field scenes."
       ],
       architecture: [
         "Capture & Preprocessing: OpenCV frame acquisition and input resizing.",
         "Inference Engine: YOLOv5 detection pipeline executed in Python.",
-        "Target Compute: Raspberry Pi resource-constrained edge deployment.",
-        "Integration Path: Designed to pair visual perception with embedded robotics."
+        "Target Compute: Raspberry Pi 4 resource-constrained edge deployment.",
+        "Integration Path: Visual perception input for embedded robotics systems."
       ]
     },
     smartemail: {
+      featured: false,
       kicker: "Self-Hosted AI SaaS · Local Ollama",
-      badge: "Local LLM SaaS",
-      repo: "https://github.com/Atharv-69/Smart-email-assistant",
+      status: "Open Source",
       title: "Smart Email Assistant",
       category: "ai",
-      img: "assets/project-smart-email-assistant.jpg",
-      alt: "Smart Email Assistant dark glassmorphic local SaaS email co-pilot interface with readability score and Ollama badge",
-      desc: "A self-hosted SaaS email co-pilot automating email drafting, rewriting, summarizing, and translation across 10+ languages using a FastAPI backend, React (TypeScript + Tailwind CSS) frontend, SQLite history, and local Ollama LLMs with zero paid cloud APIs.",
+      img: "assets/projects/smart-email-assistant.webp",
+      width: 720,
+      height: 480,
+      imageAlt: "Smart Email Assistant local web interface displaying email draft scoring and Ollama runtime status",
+      problem: "Cloud AI email tools lock drafts behind paid external APIs.",
+      built: "Self-hosted email co-pilot built with FastAPI, React TypeScript, SQLite, and local Ollama LLMs.",
+      result: "Drafts, rewrites in 6 styles, translates 10+ languages, and exports PDF/DOCX/TXT locally via Docker Compose.",
+      role: "Sole Developer (Open Source)",
+      stack: ["FastAPI", "React", "TypeScript", "Ollama", "SQLite", "Docker"],
+      links: {
+        repo: "https://github.com/Atharv-69/Smart-email-assistant",
+        demo: null,
+        writeup: null
+      },
+      desc: "Self-hosted AI email co-pilot automating drafting, 6-style rewriting, summarizing, and 10+ language translation locally with Ollama and SQLite.",
       highlights: [
         "100% Local Ollama LLMs",
         "FastAPI + React TS",
         "6-Style Rewrite & Tone",
         "PDF / DOCX / TXT Export"
       ],
-      tags: ["FastAPI", "React", "TypeScript", "Tailwind CSS", "Ollama", "SQLite", "Docker"],
+      tags: ["FastAPI", "React", "TypeScript", "Ollama", "SQLite", "Docker"],
       features: [
-        "AI Email & Reply generators with recipient/context forms, 6-style rewriter, tone converter, real-time grammar optimization, and ranked subject-line scoring.",
-        "Bullet-point email summarizer extracting action items and deadlines, scenario follow-up builder, 10+ language translation, and 10 predefined professional templates.",
-        "Readability (Flesch-Kincaid), reading-time, and spam-keyword analysis plus .txt, .pdf, and .docx export and SQLite local history with favorites."
+        "AI Email & Reply generators with 6-style rewriter, tone converter, and subject-line scoring.",
+        "Bullet-point summarizer extracting action items and 10+ language local translation.",
+        "Readability, reading-time, and spam checks plus PDF/DOCX/TXT export and SQLite history."
       ],
       architecture: [
-        "Frontend Client: React (Vite + Tailwind CSS, TypeScript) communicating over REST (Docker port 3000 / dev port 5173).",
-        "Backend API: Python FastAPI + Uvicorn + SQLAlchemy on port 8000 with Swagger docs.",
-        "Local AI Engine: Self-hosted Ollama on port 11434 running llama3.2:3b, qwen2.5:3b, or phi3:mini.",
-        "Persistence & Deployment: SQLite database via SQLAlchemy and Docker Compose multi-service orchestration."
+        "Frontend Client: React (Vite + Tailwind CSS, TypeScript) over REST.",
+        "Backend API: Python FastAPI + Uvicorn + SQLAlchemy on port 8000.",
+        "Local AI Engine: Self-hosted Ollama running llama3.2:3b, qwen2.5:3b, or phi3:mini.",
+        "Persistence & Deployment: SQLite database and Docker Compose orchestration."
       ]
     },
     ros2: {
+      featured: false,
       kicker: "Robotics Simulation",
-      badge: "Simulation",
+      status: "Simulation",
       title: "ROS 2 & Robot Description Exploration",
       category: "design robotics",
-      img: "assets/project-ros2-gazebo.jpg",
-      alt: "ROS 2 Humble and Gazebo simulation viewport with URDF robot model and TF axes",
-      desc: "Built introductory familiarity with ROS 2 Humble, Gazebo simulation, and URDF/Xacro robot-description files.",
+      img: "assets/projects/ros2-gazebo.webp",
+      width: 720,
+      height: 483,
+      imageAlt: "ROS 2 Humble and Gazebo physics simulation viewport displaying a URDF mobile robot model with coordinate axes",
+      problem: "Testing robot kinematics on raw hardware before modeling wastes build time.",
+      built: "Parameterized URDF/Xacro robot models tested inside ROS 2 Humble and Gazebo simulation worlds.",
+      result: "Validated mobile base joint transforms and Gazebo physics setup prior to physical hardware integration.",
+      role: "Robotics Developer",
+      stack: ["ROS 2 Humble", "Gazebo", "URDF", "Xacro"],
+      links: {
+        repo: null,
+        demo: null,
+        writeup: null
+      },
+      desc: "Parameterized URDF and Xacro robot descriptions spawned and tested inside ROS 2 Humble and Gazebo simulation.",
       highlights: [
         "ROS 2 Humble",
         "Gazebo Simulation",
@@ -151,24 +213,37 @@
       ]
     },
     cad: {
+      featured: false,
       kicker: "Engineering Design",
-      badge: "3D / CAD",
+      status: "3D / CAD",
       title: "3D & CAD Design Work",
       category: "design",
-      img: "assets/project-cad-design.jpg",
-      alt: "3D CAD engineering render transitioning from parametric wireframe to anodized chassis",
-      desc: "Technical design toolkit includes Fusion 360, Onshape and Blender for parametric mechanical parts, interior scene modelling, and vehicle animation.",
+      img: "assets/projects/cad-design.webp",
+      width: 720,
+      height: 483,
+      imageAlt: "Parametric 3D CAD chassis assembly modeled in Fusion 360 and Onshape transitioning from wireframe to solid render",
+      problem: "Mechanical interference must be caught cleanly before fabricating rover brackets.",
+      built: "Parametric hardware parts and assemblies in Fusion 360 and Onshape alongside Blender visualizations.",
+      result: "Produced fabrication-ready parametric CAD assemblies and vehicle/environment 3D scenes.",
+      role: "CAD & 3D Designer",
+      stack: ["Fusion 360", "Onshape", "Blender"],
+      links: {
+        repo: null,
+        demo: null,
+        writeup: null
+      },
+      desc: "Parametric mechanical parts and assemblies in Fusion 360 and Onshape paired with Blender scene modeling and car animation.",
       highlights: [
         "Fusion 360 Parametric",
         "Onshape Assemblies",
         "Blender 3D Scenes",
-        "Car Animation Study"
+        "Vehicle Animation"
       ],
       tags: ["Blender", "Fusion 360", "Onshape"],
       features: [
         "Parametric 3D part modeling and assemblies in Fusion 360 and Onshape.",
-        "Blender interior and environment scenes: Coffee Shop, Bedroom, and Gaming Room modelling.",
-        "Blender Car Animation study alongside studio lighting and product visualization."
+        "Blender interior scenes and vehicle modeling studies.",
+        "Hardware iteration directly supporting physical rover assembly."
       ],
       architecture: [
         "Parametric CAD: Sketch-driven constraints and assemblies in Fusion 360 & Onshape.",
@@ -310,225 +385,114 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Project Filtering + Spatial 3D Carousel (Primary Showcase)
+     3. Project Filtering & Unified Project Renderer (Rows + Compact Grid)
      ------------------------------------------------------------------------ */
   const filterButtons = document.querySelectorAll(".filter-pill");
-  const viewToggleBtns = document.querySelectorAll(".view-toggle__btn");
-  const projectsCarousel = document.getElementById("projects-carousel");
-  const projectsGrid = document.getElementById("projects-grid");
-  const carouselViewport = document.querySelector(".spatial-carousel__viewport");
-  const carouselTrack = document.getElementById("carousel-track");
-  const carouselDots = document.getElementById("carousel-dots");
-  const carouselCounter = document.getElementById("carousel-counter");
-  const carouselPrev = document.getElementById("carousel-prev");
-  const carouselNext = document.getElementById("carousel-next");
-  const carouselInspect = document.getElementById("carousel-inspect");
+  const projectsFeatured = document.getElementById("projects-featured");
+  const projectsSecondary = document.getElementById("projects-secondary");
 
   let activeFilter = "all";
-  let activeProjectView = "carousel";
-  let carouselKeys = [...PROJECT_ORDER];
-  let carouselIndex = 0;
+  let visibleKeys = [...PROJECT_ORDER];
 
-  const renderProjectsGrid = () => {
-    if (!projectsGrid) return;
-    projectsGrid.innerHTML = carouselKeys
-      .map((key) => {
-        const p = PROJECTS[key];
-        const badgeClass = p.isPatent ? "grid-card__badge grid-card__badge--patent" : "grid-card__badge";
-        const badgeHtml = p.badge ? `<span class="${badgeClass}">${p.badge}</span>` : "";
-        const tagsHtml = p.tags.slice(0, 5).map((t) => `<span class="tech-tag">${t}</span>`).join("");
-        const repoLinkHtml = p.repo
-          ? `<a class="grid-card__btn" href="${p.repo}" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>`
-          : "";
-        return `
-          <article class="grid-card ${p.isPatent ? "grid-card--patent" : ""}" data-grid-key="${key}">
-            <button class="grid-card__media" type="button" data-grid-inspect="${key}" aria-label="Inspect ${p.title} architecture">
-              <img src="${p.img}" alt="${p.alt}" />
-              ${badgeHtml}
-            </button>
-            <div class="grid-card__body">
-              <p class="grid-card__kicker">${p.kicker}</p>
-              <h3>${p.title}</h3>
-              <p>${p.desc}</p>
-              <div class="tech-tags">${tagsHtml}</div>
-              <div class="grid-card__footer">
-                <button class="grid-card__btn" type="button" data-grid-inspect="${key}">Architecture &nearr;</button>
-                ${repoLinkHtml}
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-
-    projectsGrid.querySelectorAll("[data-grid-inspect]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openProjectModal(btn.dataset.gridInspect, btn);
-      });
-    });
+  const buildLinksHtml = (p, key, isCompact = false) => {
+    const parts = [];
+    if (p.links?.repo) {
+      parts.push(`<a class="grid-card__btn" href="${p.links.repo}" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>`);
+    }
+    if (p.links?.demo) {
+      parts.push(`<a class="grid-card__btn" href="${p.links.demo}" target="_blank" rel="noopener noreferrer">Demo &nearr;</a>`);
+    }
+    if (p.links?.writeup) {
+      parts.push(`<a class="grid-card__btn" href="${p.links.writeup}">Proof</a>`);
+    }
+    if (!isCompact && !p.links?.repo) {
+      parts.push('<span class="project-muted-note">Repo coming soon</span>');
+    }
+    parts.push(`<button class="grid-card__btn" type="button" data-project-inspect="${key}">Inspect architecture</button>`);
+    return parts.join("");
   };
 
-  const updateCarouselLayout = () => {
-    if (!carouselTrack) return;
-    const slides = carouselTrack.querySelectorAll(".carousel-slide");
-    const total = slides.length;
-    if (!total) return;
-    carouselIndex = ((carouselIndex % total) + total) % total;
+  const renderProjects = () => {
+    if (!projectsFeatured && !projectsSecondary) return;
 
-    slides.forEach((slide, idx) => {
-      let offset = idx - carouselIndex;
-      if (offset > total / 2) offset -= total;
-      if (offset < -total / 2) offset += total;
-
-      const abs = Math.abs(offset);
-      const isCenter = offset === 0;
-      slide.classList.toggle("is-center", isCenter);
-      slide.style.zIndex = String(20 - abs);
-      slide.style.opacity = abs > 2 ? "0" : String(Math.max(0.32, 1 - abs * 0.3));
-      slide.style.pointerEvents = abs > 2 ? "none" : "auto";
-
-      const spread = window.innerWidth < 640 ? 220 : 350;
-      const tx = offset * spread;
-      const tz = -abs * 195;
-      const ry = offset * -24;
-      const sc = isCenter ? 1 : 0.84;
-      slide.style.transform = `translate(-50%, -50%) translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
-    });
-
-    if (carouselDots) {
-      carouselDots.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
-        const active = idx === carouselIndex;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", String(active));
-      });
-    }
-
-    if (carouselCounter) {
-      carouselCounter.textContent = `${String(carouselIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    }
-  };
-
-  const renderCarouselSlides = () => {
-    if (!carouselTrack) return;
-    carouselKeys = PROJECT_ORDER.filter((key) => {
+    visibleKeys = PROJECT_ORDER.filter((key) => {
       if (activeFilter === "all") return true;
       return PROJECTS[key].category.split(" ").includes(activeFilter);
     });
-    carouselIndex = 0;
 
-    carouselTrack.innerHTML = carouselKeys
-      .map((key, idx) => {
-        const p = PROJECTS[key];
-        const badgeClass = p.isPatent ? "carousel-slide__badge carousel-slide__badge--patent" : "carousel-slide__badge";
-        const badgeHtml = p.badge ? `<span class="${badgeClass}">${p.badge}</span>` : "";
-        const tagsHtml = p.tags.slice(0, 4).map((t) => `<span class="tech-tag">${t}</span>`).join("");
-        return `
-          <article class="carousel-slide" data-slide-idx="${idx}" data-slide-key="${key}">
-            <div class="carousel-slide__media">
-              ${badgeHtml}
-              <img class="carousel-slide__img" src="${p.img}" alt="${p.alt}" draggable="false" />
-            </div>
-            <div class="carousel-slide__body">
-              <p class="carousel-slide__kicker">${p.kicker}</p>
-              <h3 class="carousel-slide__title">${p.title}</h3>
-              <p class="carousel-slide__desc">${p.desc}</p>
-              <div class="carousel-slide__tags">${tagsHtml}</div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
+    const featuredKeys = activeFilter === "all"
+      ? visibleKeys.filter((k) => PROJECTS[k].featured)
+      : visibleKeys;
+    const secondaryKeys = activeFilter === "all"
+      ? visibleKeys.filter((k) => !PROJECTS[k].featured)
+      : [];
 
-    if (carouselDots) {
-      carouselDots.innerHTML = carouselKeys
-        .map((key, idx) => `<button class="carousel-dot" type="button" role="tab" data-dot-idx="${idx}" aria-label="Show ${PROJECTS[key].title}"></button>`)
+    if (projectsFeatured) {
+      projectsFeatured.innerHTML = featuredKeys
+        .map((key, idx) => {
+          const p = PROJECTS[key];
+          const badgeClass = p.isPatent
+            ? "project-status-badge project-status-badge--patent"
+            : "project-status-badge";
+          const stackHtml = p.stack.map((t) => `<span class="tech-tag">${t}</span>`).join("");
+          return `
+            <article class="project-row ${idx % 2 === 1 ? "project-row--reverse" : ""} ${p.isPatent ? "project-row--patent" : ""}" id="project-${key}">
+              <div class="project-row__media">
+                <span class="${badgeClass}">${p.status}</span>
+                <img src="${p.img}" alt="${p.imageAlt}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" />
+              </div>
+              <div class="project-row__body">
+                <p class="project-row__kicker">${p.kicker}</p>
+                <h3>${p.title}</h3>
+                <ul class="project-spec-list">
+                  <li><strong>Problem:</strong> ${p.problem}</li>
+                  <li><strong>What I built:</strong> ${p.built}</li>
+                  <li><strong>Result:</strong> ${p.result}</li>
+                </ul>
+                <p class="project-row__role"><strong>Role:</strong> ${p.role}</p>
+                <div class="tech-tags">${stackHtml}</div>
+                <div class="project-row__footer">
+                  ${buildLinksHtml(p, key, false)}
+                </div>
+              </div>
+            </article>
+          `;
+        })
         .join("");
-
-      carouselDots.querySelectorAll(".carousel-dot").forEach((dot) => {
-        dot.addEventListener("click", () => {
-          carouselIndex = Number(dot.dataset.dotIdx);
-          updateCarouselLayout();
-        });
-      });
     }
 
-    carouselTrack.querySelectorAll(".carousel-slide").forEach((slide) => {
-      slide.addEventListener("click", () => {
-        if (dragMoved) return;
-        const idx = Number(slide.dataset.slideIdx);
-        if (idx === carouselIndex) {
-          openProjectModal(slide.dataset.slideKey, slide);
-        } else {
-          carouselIndex = idx;
-          updateCarouselLayout();
-        }
+    if (projectsSecondary) {
+      projectsSecondary.innerHTML = secondaryKeys
+        .map((key) => {
+          const p = PROJECTS[key];
+          const primaryAction = p.links?.repo
+            ? `<a class="grid-card__btn" href="${p.links.repo}" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>`
+            : `<button class="grid-card__btn" type="button" data-project-inspect="${key}">Architecture &nearr;</button>`;
+          return `
+            <article class="grid-card" id="project-${key}">
+              <div class="grid-card__media">
+                <img src="${p.img}" alt="${p.imageAlt}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" />
+              </div>
+              <div class="grid-card__body">
+                <p class="grid-card__kicker">${p.kicker}</p>
+                <h3>${p.title}</h3>
+                <p>${p.desc}</p>
+                <div class="grid-card__footer">
+                  ${primaryAction}
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.querySelectorAll("[data-project-inspect]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openProjectModal(btn.dataset.projectInspect, btn);
       });
     });
-
-    updateCarouselLayout();
-    renderProjectsGrid();
   };
-
-  viewToggleBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeProjectView = btn.dataset.projectView;
-      const isGrid = activeProjectView === "grid";
-      viewToggleBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      if (projectsCarousel) projectsCarousel.hidden = isGrid;
-      if (projectsGrid) projectsGrid.hidden = !isGrid;
-    });
-  });
-
-  let dragStartX = 0;
-  let isCarouselDragging = false;
-  let dragMoved = false;
-
-  if (carouselViewport) {
-    carouselViewport.addEventListener("pointerdown", (e) => {
-      isCarouselDragging = true;
-      dragMoved = false;
-      dragStartX = e.clientX;
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!isCarouselDragging) return;
-      if (Math.abs(e.clientX - dragStartX) > 10) {
-        dragMoved = true;
-      }
-    }, { passive: true });
-
-    window.addEventListener("pointerup", (e) => {
-      if (!isCarouselDragging) return;
-      isCarouselDragging = false;
-      const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 48) {
-        carouselIndex += dx < 0 ? 1 : -1;
-        updateCarouselLayout();
-      }
-      setTimeout(() => { dragMoved = false; }, 40);
-    });
-
-    carouselViewport.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        carouselIndex += 1;
-        updateCarouselLayout();
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        carouselIndex -= 1;
-        updateCarouselLayout();
-      } else if (e.key === "Enter") {
-        const key = carouselKeys[carouselIndex];
-        if (key) openProjectModal(key, carouselViewport);
-      }
-    });
-  }
-
-  window.addEventListener("resize", updateCarouselLayout);
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -538,32 +502,11 @@
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-selected", String(active));
       });
-      renderCarouselSlides();
+      renderProjects();
     });
   });
 
-  if (carouselPrev) {
-    carouselPrev.addEventListener("click", () => {
-      carouselIndex -= 1;
-      updateCarouselLayout();
-    });
-  }
-
-  if (carouselNext) {
-    carouselNext.addEventListener("click", () => {
-      carouselIndex += 1;
-      updateCarouselLayout();
-    });
-  }
-
-  if (carouselInspect) {
-    carouselInspect.addEventListener("click", () => {
-      const key = carouselKeys[carouselIndex];
-      if (key) openProjectModal(key, carouselInspect);
-    });
-  }
-
-  renderCarouselSlides();
+  renderProjects();
 
   /* ------------------------------------------------------------------------
      4. Accessible Modal Helpers (Project Architecture + Credentials)
@@ -607,11 +550,14 @@
     if (!data || !projectModal) return;
 
     currentModalKey = key;
-    const list = carouselKeys.length ? carouselKeys : PROJECT_ORDER;
+    const list = visibleKeys.length ? visibleKeys : PROJECT_ORDER;
     const idx = Math.max(0, list.indexOf(key));
 
-    document.getElementById("project-modal-img").src = data.img;
-    document.getElementById("project-modal-img").alt = data.alt;
+    const modalImg = document.getElementById("project-modal-img");
+    modalImg.src = data.img;
+    modalImg.alt = data.imageAlt;
+    modalImg.width = data.width;
+    modalImg.height = data.height;
     document.getElementById("project-modal-kicker").textContent = data.kicker;
     document.getElementById("project-modal-title").textContent = data.title;
     document.getElementById("project-modal-desc").textContent = data.desc;
@@ -638,8 +584,8 @@
 
     const modalRepoLink = document.getElementById("project-modal-repo");
     if (modalRepoLink) {
-      modalRepoLink.href = data.repo || "https://github.com/Atharv-69";
-      modalRepoLink.textContent = data.repo ? "View Repository on GitHub" : "View GitHub Profile";
+      modalRepoLink.href = data.links?.repo || "https://github.com/Atharv-69";
+      modalRepoLink.textContent = data.links?.repo ? "View Repository on GitHub" : "View GitHub Profile";
     }
   };
 
@@ -652,17 +598,12 @@
 
   const stepProjectModal = (delta) => {
     if (!projectModal || projectModal.hidden) return;
-    const list = carouselKeys.length ? carouselKeys : PROJECT_ORDER;
+    const list = visibleKeys.length ? visibleKeys : PROJECT_ORDER;
     if (!list.length) return;
     const currentIdx = list.indexOf(currentModalKey);
     const baseIdx = currentIdx === -1 ? 0 : currentIdx;
     const nextIdx = ((baseIdx + delta) % list.length + list.length) % list.length;
     const nextKey = list[nextIdx];
-
-    if (carouselKeys.includes(nextKey)) {
-      carouselIndex = nextIdx;
-      updateCarouselLayout();
-    }
 
     renderProjectModal(nextKey);
     if (modalPanel) modalPanel.scrollTop = 0;
