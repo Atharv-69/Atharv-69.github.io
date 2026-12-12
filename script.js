@@ -4,6 +4,68 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
+     0. Lightweight GA4 Analytics & Lazy Three.js Loader (after first paint)
+     ------------------------------------------------------------------------ */
+  const gaMeta = document.querySelector('meta[name="ga-measurement-id"]');
+  const gaId = gaMeta ? gaMeta.getAttribute("content").trim() : "";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  const trackEvent = (name, params = {}) => {
+    try {
+      gtag("event", name, params);
+    } catch {
+      /* Ignore tracking errors */
+    }
+  };
+
+  if (/^G-[A-Z0-9]+$/i.test(gaId)) {
+    const bootAnalytics = () => {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      document.head.appendChild(s);
+      gtag("js", new Date());
+      gtag("config", gaId, { anonymize_ip: true });
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(bootAnalytics, { timeout: 2200 });
+    } else {
+      setTimeout(bootAnalytics, 600);
+    }
+  }
+
+  if (!reducedMotion && window.matchMedia("(min-width: 769px)").matches && document.getElementById("webgl-canvas")) {
+    const bootScene3d = () => {
+      import("./scene3d.js?v=16").catch(() => {});
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(bootScene3d, { timeout: 1400 });
+    } else {
+      setTimeout(bootScene3d, 250);
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const dlLink = e.target.closest('a[href$=".pdf"]');
+    if (dlLink) trackEvent("resume_download", { source: dlLink.closest("section, footer, nav")?.id || "page" });
+
+    const proofLink = e.target.closest('a[href*="proof.html"]');
+    if (proofLink) trackEvent("proof_link_click", { href: proofLink.getAttribute("href") });
+  });
+
+  let scroll75Sent = false;
+  window.addEventListener("scroll", () => {
+    if (scroll75Sent) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY / max >= 0.75) {
+      scroll75Sent = true;
+      trackEvent("scroll_75");
+    }
+  }, { passive: true });
+
+  /* ------------------------------------------------------------------------
      Verified Portfolio Data (strictly grounded in supplied PDF resume)
      ------------------------------------------------------------------------ */
   const PROJECT_ORDER = ["rover", "resumetailor", "yolov5", "smartemail", "ros2", "cad"];
@@ -279,7 +341,7 @@
     if (window.scrollY > 40) {
       dismissOrbitHint();
     } else {
-      hintTimer = setTimeout(dismissOrbitHint, 4500);
+      hintTimer = setTimeout(dismissOrbitHint, 2500);
       window.addEventListener("scroll", onHeroScroll, { passive: true });
       if (heroSection) heroSection.addEventListener("pointerdown", dismissOrbitHint, { passive: true });
       if (webglCanvas) webglCanvas.addEventListener("pointerdown", dismissOrbitHint, { passive: true });
@@ -316,19 +378,13 @@
   let activeFilter = "all";
   let visibleKeys = [...PROJECT_ORDER];
 
-  const buildLinksHtml = (p, key, isCompact = false) => {
+  const buildLinksHtml = (p, key) => {
     const parts = [];
     if (p.links?.repo) {
-      parts.push(`<a class="grid-card__btn" href="${p.links.repo}" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>`);
+      parts.push(`<a class="grid-card__btn" href="${p.links.repo}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>`);
     }
     if (p.links?.demo) {
       parts.push(`<a class="grid-card__btn" href="${p.links.demo}" target="_blank" rel="noopener noreferrer">Demo &nearr;</a>`);
-    }
-    if (p.links?.writeup) {
-      parts.push(`<a class="grid-card__btn" href="${p.links.writeup}">Proof</a>`);
-    }
-    if (!isCompact && !p.links?.repo) {
-      parts.push('<span class="project-muted-note">Repo coming soon</span>');
     }
     parts.push(`<button class="grid-card__btn" type="button" data-project-inspect="${key}">Inspect architecture</button>`);
     return parts.join("");
@@ -388,7 +444,7 @@
         .map((key) => {
           const p = PROJECTS[key];
           const primaryAction = p.links?.repo
-            ? `<a class="grid-card__btn" href="${p.links.repo}" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>`
+            ? `<a class="grid-card__btn" href="${p.links.repo}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>`
             : `<button class="grid-card__btn" type="button" data-project-inspect="${key}">Architecture &nearr;</button>`;
           return `
             <article class="grid-card" id="project-${key}">
@@ -503,18 +559,13 @@
     if (modalProjectCounter) {
       modalProjectCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
     }
-
-    const modalRepoLink = document.getElementById("project-modal-repo");
-    if (modalRepoLink) {
-      modalRepoLink.href = data.links?.repo || "https://github.com/Atharv-69";
-      modalRepoLink.textContent = data.links?.repo ? "View Repository on GitHub" : "View GitHub Profile";
-    }
   };
 
   function openProjectModal(key, trigger) {
     if (!PROJECTS[key] || !projectModal) return;
     renderProjectModal(key);
     if (modalPanel) modalPanel.scrollTop = 0;
+    trackEvent("project_open", { project_id: key });
     openModal(projectModal, trigger);
   }
 
@@ -709,14 +760,6 @@
       color: "#00D8FF",
       img: "https://cdn.simpleicons.org/yolo/00D8FF",
       fallback: "yolo"
-    },
-    {
-      label: "FastAPI",
-      detail: "FastAPI",
-      meta: "Python web APIs",
-      color: "#009688",
-      img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
-      fallback: "fastapi"
     },
     {
       label: "Pixhawk",
@@ -1011,9 +1054,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Tailored Resume Shortcut, Copy Email & Mailto Contact Form
+     7. Contact Form Submission (JSON Fetch + Mailto Fallback)
      ------------------------------------------------------------------------ */
-  const contactSection = document.getElementById("contact");
   const contactName = document.getElementById("contact-name");
   const contactEmail = document.getElementById("contact-email");
   const contactType = document.getElementById("contact-type");
@@ -1021,45 +1063,14 @@
   const contactDetails = document.getElementById("contact-details");
   const formFeedback = document.getElementById("form-feedback");
 
-  const tailoredResumeBtn = document.getElementById("tailored-resume-btn");
-  if (tailoredResumeBtn) {
-    tailoredResumeBtn.addEventListener("click", () => {
-      if (contactType) contactType.value = "Resume Request";
-      if (contactDetails && !contactDetails.value.trim()) {
-        contactDetails.value = "Requesting a tailored resume version for [Role / Company].";
-      }
-      if (formFeedback) {
-        formFeedback.textContent = "Pre-filled inquiry for a tailored resume. Add your name and email above, or use the direct Resume (PDF) link.";
-      }
-      if (contactName) {
-        contactName.focus();
-      } else if (contactSection) {
-        contactSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-      }
-    });
-  }
-
-  const copyBtn = document.getElementById("copy-email-btn");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const email = "patelatharv30@gmail.com";
-      try {
-        await navigator.clipboard.writeText(email);
-        copyBtn.textContent = "Copied!";
-        if (formFeedback) formFeedback.textContent = "Email address copied to clipboard: patelatharv30@gmail.com";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy Email";
-        }, 2200);
-      } catch {
-        if (formFeedback) formFeedback.textContent = "Email: patelatharv30@gmail.com";
-      }
-    });
-  }
-
   const contactForm = document.getElementById("contact-form");
+  const contactSubmitBtn = document.getElementById("contact-submit-btn");
   if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const honeypot = contactForm.querySelector('input[name="_gotcha"]');
+      if (honeypot && honeypot.value.trim()) return;
+
       const name = (contactName?.value || "").trim();
       const email = (contactEmail?.value || "").trim();
       const type = contactType?.value || "Engineering Inquiry";
@@ -1068,12 +1079,13 @@
 
       if (!name || !email || !details) {
         if (formFeedback) {
+          formFeedback.classList.add("is-error");
           formFeedback.textContent = "Please fill in your name, email address, and project/role details.";
         }
         return;
       }
 
-      const subject = encodeURIComponent(`[Portfolio] ${type} — ${name}`);
+      const subject = `[Portfolio] ${type} — ${name}`;
       const lines = [
         `Name: ${name}`,
         `Reply Email: ${email}`,
@@ -1084,10 +1096,60 @@
         details
       ].filter((line) => line !== null);
 
-      const body = encodeURIComponent(lines.join("\n"));
-      window.location.href = `mailto:patelatharv30@gmail.com?subject=${subject}&body=${body}`;
+      const submitLabelEl = contactSubmitBtn ? contactSubmitBtn.querySelector("span") : null;
+      const origLabel = submitLabelEl ? submitLabelEl.textContent : "Send message";
+      if (contactSubmitBtn) contactSubmitBtn.disabled = true;
+      if (submitLabelEl) submitLabelEl.textContent = "Sending\u2026";
       if (formFeedback) {
-        formFeedback.textContent = "Opening your email client with a pre-filled message to patelatharv30@gmail.com.";
+        formFeedback.classList.remove("is-error");
+        formFeedback.textContent = "";
+      }
+
+      const endpoint = contactForm.dataset.endpoint || "https://formsubmit.co/ajax/patelatharv30@gmail.com";
+      const controller = "AbortController" in window ? new AbortController() : null;
+      const timerId = controller ? setTimeout(() => controller.abort(), 7000) : null;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          signal: controller ? controller.signal : undefined,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            inquiry_type: type,
+            timeline: location || "Not specified",
+            message: details,
+            _subject: subject
+          })
+        });
+        if (timerId) clearTimeout(timerId);
+
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok || payload.success === "false" || payload.success === false) {
+          throw new Error("Submit rejected");
+        }
+
+        trackEvent("contact_submit", { inquiry_type: type, status: "sent" });
+        contactForm.innerHTML = `
+          <div class="contact-success-box" role="status" aria-live="polite">
+            <h3>Message sent</h3>
+            <p>Thanks \u2014 I reply within 24 hours.</p>
+          </div>
+        `;
+      } catch {
+        if (timerId) clearTimeout(timerId);
+        trackEvent("contact_submit", { inquiry_type: type, status: "fallback_mailto" });
+        if (contactSubmitBtn) contactSubmitBtn.disabled = false;
+        if (submitLabelEl) submitLabelEl.textContent = origLabel;
+        if (formFeedback) {
+          formFeedback.classList.add("is-error");
+          formFeedback.textContent = "Something failed. Email me at patelatharv30@gmail.com.";
+        }
+        window.location.href = `mailto:patelatharv30@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
       }
     });
   }

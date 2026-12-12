@@ -1,0 +1,1028 @@
+(() => {
+"use strict";
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const gaMeta = document.querySelector('meta[name="ga-measurement-id"]');
+const gaId = gaMeta ? gaMeta.getAttribute("content").trim() : "";
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+window.dataLayer.push(arguments);
+}
+const trackEvent = (name, params = {}) => {
+try {
+gtag("event", name, params);
+} catch {
+}
+};
+if (/^G-[A-Z0-9]+$/i.test(gaId)) {
+const bootAnalytics = () => {
+const s = document.createElement("script");
+s.async = true;
+s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+document.head.appendChild(s);
+gtag("js", new Date());
+gtag("config", gaId, { anonymize_ip: true });
+};
+if ("requestIdleCallback" in window) {
+window.requestIdleCallback(bootAnalytics, { timeout: 2200 });
+} else {
+setTimeout(bootAnalytics, 600);
+}
+}
+if (!reducedMotion && window.matchMedia("(min-width: 769px)").matches && document.getElementById("webgl-canvas")) {
+const bootScene3d = () => {
+import("./scene3d.js?v=16").catch(() => {});
+};
+if ("requestIdleCallback" in window) {
+window.requestIdleCallback(bootScene3d, { timeout: 1400 });
+} else {
+setTimeout(bootScene3d, 250);
+}
+}
+document.addEventListener("click", (e) => {
+const dlLink = e.target.closest('a[href$=".pdf"]');
+if (dlLink) trackEvent("resume_download", { source: dlLink.closest("section, footer, nav")?.id || "page" });
+const proofLink = e.target.closest('a[href*="proof.html"]');
+if (proofLink) trackEvent("proof_link_click", { href: proofLink.getAttribute("href") });
+});
+let scroll75Sent = false;
+window.addEventListener("scroll", () => {
+if (scroll75Sent) return;
+const max = document.documentElement.scrollHeight - window.innerHeight;
+if (max > 0 && window.scrollY / max >= 0.75) {
+scroll75Sent = true;
+trackEvent("scroll_75");
+}
+}, { passive: true });
+const PROJECT_ORDER = ["rover", "resumetailor", "yolov5", "smartemail", "ros2", "cad"];
+const PROJECTS = {
+rover: {
+featured: true,
+kicker: "Patent Filed · Robotics / Embedded",
+status: "Patent Filed",
+isPatent: true,
+title: "Autonomous Agricultural Fertilizer Rover",
+category: "robotics",
+img: "assets/projects/fertilizer-rover.webp",
+width: 720,
+height: 483,
+imageAlt: "Autonomous agricultural fertilizer rover chassis with Pixhawk flight controller, GPS mast, and LiDAR mounted on the front",
+problem: "Hand-spreading fertilizer is slow and uneven on small farms.",
+built: "Waypoint mission navigation on Pixhawk and ArduPilot with GPS/IMU, LiDAR sensing, and custom rover chassis.",
+result: "Patent application 202511110757 filed 13/11/2025 (FER completed, examination undergoing); validated across field waypoint runs.",
+role: "Chief Technology Officer, Krashak Innovative Solutions",
+stack: ["Pixhawk", "ArduPilot", "Python", "GPS / IMU", "LiDAR", "Fusion 360"],
+links: {
+repo: null,
+demo: null,
+writeup: "proof.html#patent"
+},
+desc: "Autonomous agricultural rover integrating Pixhawk, ArduPilot, GPS/IMU, and LiDAR sensing—validated through field testing of waypoint-based navigation.",
+highlights: [
+"App. No. 202511110757",
+"Pixhawk + ArduPilot",
+"GPS / IMU Fusion",
+"LiDAR Sensing",
+"Field Waypoint Runs"
+],
+tags: ["Pixhawk", "ArduPilot", "GPS / IMU", "LiDAR", "Fusion 360"],
+features: [
+"Delivered an autonomous rover validated through field testing of waypoint-based movement with Pixhawk, ArduPilot, GPS/IMU, and LiDAR sensing.",
+"Engineered mission-planning and navigation workflows for repeatable field traversal and fertilizer dispensing.",
+"Patent filed 13/11/2025 by Krashak Innovative Solutions (FER done, examination ongoing)."
+],
+architecture: [
+"Flight / Rover Controller: Pixhawk running ArduPilot firmware.",
+"Positioning & Attitude: GPS receiver paired with onboard IMU telemetry.",
+"Perception Layer: LiDAR-based obstacle and terrain awareness.",
+"Mechanical & Actuation: Custom rover chassis and fertilizer-application subsystem."
+]
+},
+resumetailor: {
+featured: true,
+kicker: "Open-Source Web App · AI / FastAPI",
+status: "Open Source",
+title: "AI Resume Tailor",
+category: "ai",
+img: "assets/projects/resume-tailor.webp",
+width: 720,
+height: 375,
+imageAlt: "AI Resume Tailor web app screenshot showing master resume upload and job description matcher",
+problem: "Manual resume tailoring wastes time and encourages keyword fabrication.",
+built: "Python and FastAPI app tailoring resumes into one-page PDF and DOCX files with evidence-only ATS matching.",
+result: "Flags unsupported job-description skills instead of inventing experience, while cloning DOCX XML formatting.",
+role: "Sole Developer (Open Source)",
+stack: ["Python", "FastAPI", "JavaScript", "PyMuPDF", "ReportLab", "DOCX"],
+links: {
+repo: "https://github.com/Atharv-69/resume-tailoring",
+demo: null,
+writeup: "proof.html#resumetailor"
+},
+desc: "Open-source FastAPI application that tailors a master resume to any job description and outputs a fitted one-page PDF/DOCX resume and cover letter.",
+highlights: [
+"1-Page PDF & DOCX",
+"Evidence-Based ATS Check",
+"DOCX XML Style Cloning",
+"In-Memory Processing"
+],
+tags: ["Python", "FastAPI", "JavaScript", "PyMuPDF", "ReportLab"],
+features: [
+"Evidence-based ATS matching flags unsupported job-description skills rather than fabricating experience.",
+"Supports built-in one- and two-column ATS templates or user-uploaded PDF/DOCX custom layouts.",
+"Automated one-page PDF fit loop via PyMuPDF and ReportLab with in-memory processing."
+],
+architecture: [
+"Backend API: Python and FastAPI orchestrating JD parsing, tailoring, and document export.",
+"Frontend Workflow: Browser interface for master resume upload and JD tailoring.",
+"Document Engine: PyMuPDF & ReportLab automated one-page fit loop plus DOCX XML style cloning.",
+"Privacy & Integrity: Evidence-only skill matching with zero on-disk persistence."
+]
+},
+yolov5: {
+featured: true,
+kicker: "Computer Vision / Edge AI",
+status: "Edge Vision",
+title: "YOLOv5 Computer-Vision & Edge Detection",
+category: "ai robotics",
+img: "assets/projects/yolov5-edge.webp",
+width: 720,
+height: 483,
+imageAlt: "YOLOv5 object detection setup running on a Raspberry Pi 4 single-board computer with camera module",
+problem: "Real-time object detection degrades on resource-limited single-board hardware.",
+built: "YOLOv5 and OpenCV camera capture and detection pipeline profiled directly on Raspberry Pi 4.",
+result: "Documented CPU/memory inference bottlenecks for embedded computer-vision workloads on Raspberry Pi hardware.",
+role: "Computer Vision & Embedded Developer",
+stack: ["Python", "YOLOv5", "OpenCV", "Raspberry Pi 4"],
+links: {
+repo: null,
+demo: null,
+writeup: null
+},
+desc: "Developed YOLOv5 and OpenCV object-detection workflows and evaluated edge inference constraints on Raspberry Pi 4.",
+highlights: [
+"YOLOv5 Object Detection",
+"OpenCV Frame Pipeline",
+"Raspberry Pi 4 Target",
+"Edge Compute Analysis"
+],
+tags: ["Python", "YOLOv5", "OpenCV", "Raspberry Pi 4"],
+features: [
+"End-to-end camera capture and object-detection workflow in Python and OpenCV.",
+"Evaluated model inference constraints on Raspberry Pi 4 single-board hardware.",
+"Bounding-box visualization and detection post-processing for field scenes."
+],
+architecture: [
+"Capture & Preprocessing: OpenCV frame acquisition and input resizing.",
+"Inference Engine: YOLOv5 detection pipeline executed in Python.",
+"Target Compute: Raspberry Pi 4 resource-constrained edge deployment.",
+"Integration Path: Visual perception input for embedded robotics systems."
+]
+},
+smartemail: {
+featured: false,
+kicker: "Self-Hosted AI SaaS · Local Ollama",
+status: "Open Source",
+title: "Smart Email Assistant",
+category: "ai",
+img: "assets/projects/smart-email-assistant.webp",
+width: 720,
+height: 480,
+imageAlt: "Smart Email Assistant local web interface displaying email draft scoring and Ollama runtime status",
+problem: "Cloud AI email tools lock drafts behind paid external APIs.",
+built: "Self-hosted email co-pilot built with FastAPI, React TypeScript, SQLite, and local Ollama LLMs.",
+result: "Drafts, rewrites in 6 styles, translates 10+ languages, and exports PDF/DOCX/TXT locally via Docker Compose.",
+role: "Sole Developer (Open Source)",
+stack: ["FastAPI", "React", "TypeScript", "Ollama", "SQLite", "Docker"],
+links: {
+repo: "https://github.com/Atharv-69/Smart-email-assistant",
+demo: null,
+writeup: null
+},
+desc: "Self-hosted AI email co-pilot automating drafting, 6-style rewriting, summarizing, and 10+ language translation locally with Ollama and SQLite.",
+highlights: [
+"100% Local Ollama LLMs",
+"FastAPI + React TS",
+"6-Style Rewrite & Tone",
+"PDF / DOCX / TXT Export"
+],
+tags: ["FastAPI", "React", "TypeScript", "Ollama", "SQLite", "Docker"],
+features: [
+"AI Email & Reply generators with 6-style rewriter, tone converter, and subject-line scoring.",
+"Bullet-point summarizer extracting action items and 10+ language local translation.",
+"Readability, reading-time, and spam checks plus PDF/DOCX/TXT export and SQLite history."
+],
+architecture: [
+"Frontend Client: React (Vite + Tailwind CSS, TypeScript) over REST.",
+"Backend API: Python FastAPI + Uvicorn + SQLAlchemy on port 8000.",
+"Local AI Engine: Self-hosted Ollama running llama3.2:3b, qwen2.5:3b, or phi3:mini.",
+"Persistence & Deployment: SQLite database and Docker Compose orchestration."
+]
+},
+ros2: {
+featured: false,
+kicker: "Robotics Simulation",
+status: "Simulation",
+title: "ROS 2 & Robot Description Exploration",
+category: "design robotics",
+img: "assets/projects/ros2-gazebo.webp",
+width: 720,
+height: 483,
+imageAlt: "ROS 2 Humble and Gazebo physics simulation viewport displaying a URDF mobile robot model with coordinate axes",
+problem: "Testing robot kinematics on raw hardware before modeling wastes build time.",
+built: "Parameterized URDF/Xacro robot models tested inside ROS 2 Humble and Gazebo simulation worlds.",
+result: "Validated mobile base joint transforms and Gazebo physics setup prior to physical hardware integration.",
+role: "Robotics Developer",
+stack: ["ROS 2 Humble", "Gazebo", "URDF", "Xacro"],
+links: {
+repo: null,
+demo: null,
+writeup: null
+},
+desc: "Parameterized URDF and Xacro robot descriptions spawned and tested inside ROS 2 Humble and Gazebo simulation.",
+highlights: [
+"ROS 2 Humble",
+"Gazebo Simulation",
+"URDF / Xacro",
+"Kinematic Modeling"
+],
+tags: ["ROS 2 Humble", "Gazebo", "URDF", "Xacro"],
+features: [
+"Authored modular robot descriptions using URDF and parameterized Xacro macros.",
+"Spawned and inspected robot models inside Gazebo physics simulation.",
+"Explored ROS 2 Humble nodes, topics, and coordinate transform concepts."
+],
+architecture: [
+"Description Layer: URDF/Xacro links, joints, inertial, and collision tags.",
+"Simulation Environment: Gazebo world setup and mobile base testing.",
+"Middleware: ROS 2 Humble workspace and robot state publishing."
+]
+},
+cad: {
+featured: false,
+kicker: "Engineering Design",
+status: "3D / CAD",
+title: "3D & CAD Design Work",
+category: "design",
+img: "assets/projects/cad-design.webp",
+width: 720,
+height: 483,
+imageAlt: "Parametric 3D CAD chassis assembly modeled in Fusion 360 and Onshape transitioning from wireframe to solid render",
+problem: "Mechanical interference must be caught cleanly before fabricating rover brackets.",
+built: "Parametric hardware parts and assemblies in Fusion 360 and Onshape alongside Blender visualizations.",
+result: "Produced fabrication-ready parametric CAD assemblies and vehicle/environment 3D scenes.",
+role: "CAD & 3D Designer",
+stack: ["Fusion 360", "Onshape", "Blender"],
+links: {
+repo: null,
+demo: null,
+writeup: null
+},
+desc: "Parametric mechanical parts and assemblies in Fusion 360 and Onshape paired with Blender scene modeling and car animation.",
+highlights: [
+"Fusion 360 Parametric",
+"Onshape Assemblies",
+"Blender 3D Scenes",
+"Vehicle Animation"
+],
+tags: ["Blender", "Fusion 360", "Onshape"],
+features: [
+"Parametric 3D part modeling and assemblies in Fusion 360 and Onshape.",
+"Blender interior scenes and vehicle modeling studies.",
+"Hardware iteration directly supporting physical rover assembly."
+],
+architecture: [
+"Parametric CAD: Sketch-driven constraints and assemblies in Fusion 360 & Onshape.",
+"3D Modelling & Animation: Scene composition, shading, and motion in Blender.",
+"Hardware Prep: Iterative design aligned with physical prototyping needs."
+]
+}
+};
+const heroOrbitHint = document.getElementById("hero-orbit-hint");
+const heroSection = document.getElementById("home");
+const webglCanvas = document.getElementById("webgl-canvas");
+if (heroOrbitHint) {
+let hintDismissed = false;
+let hintTimer = null;
+const onHeroScroll = () => {
+if (window.scrollY > 40) dismissOrbitHint();
+};
+function dismissOrbitHint() {
+if (hintDismissed) return;
+hintDismissed = true;
+if (hintTimer) clearTimeout(hintTimer);
+heroOrbitHint.classList.add("is-dismissed");
+window.removeEventListener("scroll", onHeroScroll);
+if (heroSection) heroSection.removeEventListener("pointerdown", dismissOrbitHint);
+if (webglCanvas) webglCanvas.removeEventListener("pointerdown", dismissOrbitHint);
+}
+if (window.scrollY > 40) {
+dismissOrbitHint();
+} else {
+hintTimer = setTimeout(dismissOrbitHint, 2500);
+window.addEventListener("scroll", onHeroScroll, { passive: true });
+if (heroSection) heroSection.addEventListener("pointerdown", dismissOrbitHint, { passive: true });
+if (webglCanvas) webglCanvas.addEventListener("pointerdown", dismissOrbitHint, { passive: true });
+}
+}
+const hamburger = document.querySelector(".hamburger");
+const mobileDrawer = document.getElementById("mobile-drawer");
+const setDrawerOpen = (open) => {
+if (!mobileDrawer || !hamburger) return;
+mobileDrawer.hidden = !open;
+hamburger.setAttribute("aria-expanded", String(open));
+document.body.style.overflow = open ? "hidden" : "";
+};
+if (hamburger && mobileDrawer) {
+hamburger.addEventListener("click", () => setDrawerOpen(mobileDrawer.hidden));
+mobileDrawer.querySelectorAll("[data-close-drawer]").forEach((el) => {
+el.addEventListener("click", () => setDrawerOpen(false));
+});
+}
+const filterButtons = document.querySelectorAll(".filter-pill");
+const projectsFeatured = document.getElementById("projects-featured");
+const projectsSecondary = document.getElementById("projects-secondary");
+let activeFilter = "all";
+let visibleKeys = [...PROJECT_ORDER];
+const buildLinksHtml = (p, key) => {
+const parts = [];
+if (p.links?.repo) {
+parts.push(`<a class="grid-card__btn" href="${p.links.repo}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>`);
+}
+if (p.links?.demo) {
+parts.push(`<a class="grid-card__btn" href="${p.links.demo}" target="_blank" rel="noopener noreferrer">Demo &nearr;</a>`);
+}
+parts.push(`<button class="grid-card__btn" type="button" data-project-inspect="${key}">Inspect architecture</button>`);
+return parts.join("");
+};
+const renderProjects = () => {
+if (!projectsFeatured && !projectsSecondary) return;
+visibleKeys = PROJECT_ORDER.filter((key) => {
+if (activeFilter === "all") return true;
+return PROJECTS[key].category.split(" ").includes(activeFilter);
+});
+const featuredKeys = activeFilter === "all"
+? visibleKeys.filter((k) => PROJECTS[k].featured)
+: visibleKeys;
+const secondaryKeys = activeFilter === "all"
+? visibleKeys.filter((k) => !PROJECTS[k].featured)
+: [];
+if (projectsFeatured) {
+projectsFeatured.innerHTML = featuredKeys
+.map((key, idx) => {
+const p = PROJECTS[key];
+const badgeClass = p.isPatent
+? "project-status-badge project-status-badge--patent"
+: "project-status-badge";
+const stackHtml = p.stack.map((t) => `<span class="tech-tag">${t}</span>`).join("");
+return `
+<article class="project-row ${idx % 2 === 1 ? "project-row--reverse" : ""} ${p.isPatent ? "project-row--patent" : ""}" id="project-${key}">
+<div class="project-row__media">
+<span class="${badgeClass}">${p.status}</span>
+<img src="${p.img}" alt="${p.imageAlt}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" />
+</div>
+<div class="project-row__body">
+<p class="project-row__kicker">${p.kicker}</p>
+<h3>${p.title}</h3>
+<ul class="project-spec-list">
+<li><strong>Problem:</strong> ${p.problem}</li>
+<li><strong>What I built:</strong> ${p.built}</li>
+<li><strong>Result:</strong> ${p.result}</li>
+</ul>
+<p class="project-row__role"><strong>Role:</strong> ${p.role}</p>
+<div class="tech-tags">${stackHtml}</div>
+<div class="project-row__footer">
+${buildLinksHtml(p, key, false)}
+</div>
+</div>
+</article>
+`;
+})
+.join("");
+}
+if (projectsSecondary) {
+projectsSecondary.innerHTML = secondaryKeys
+.map((key) => {
+const p = PROJECTS[key];
+const primaryAction = p.links?.repo
+? `<a class="grid-card__btn" href="${p.links.repo}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>`
+: `<button class="grid-card__btn" type="button" data-project-inspect="${key}">Architecture &nearr;</button>`;
+return `
+<article class="grid-card" id="project-${key}">
+<div class="grid-card__media">
+<img src="${p.img}" alt="${p.imageAlt}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" />
+</div>
+<div class="grid-card__body">
+<p class="grid-card__kicker">${p.kicker}</p>
+<h3>${p.title}</h3>
+<p>${p.desc}</p>
+<div class="grid-card__footer">
+${primaryAction}
+</div>
+</div>
+</article>
+`;
+})
+.join("");
+}
+document.querySelectorAll("[data-project-inspect]").forEach((btn) => {
+btn.addEventListener("click", () => {
+openProjectModal(btn.dataset.projectInspect, btn);
+});
+});
+};
+filterButtons.forEach((btn) => {
+btn.addEventListener("click", () => {
+activeFilter = btn.dataset.filter;
+filterButtons.forEach((b) => {
+const active = b === btn;
+b.classList.toggle("is-active", active);
+b.setAttribute("aria-selected", String(active));
+});
+renderProjects();
+});
+});
+renderProjects();
+let lastTrigger = null;
+const openModal = (modal, trigger) => {
+lastTrigger = trigger || document.activeElement;
+modal.hidden = false;
+document.body.style.overflow = "hidden";
+const closeBtn = modal.querySelector(".modal-close");
+if (closeBtn) closeBtn.focus();
+};
+const closeAllModals = () => {
+document.querySelectorAll(".modal").forEach((m) => {
+m.hidden = true;
+});
+document.body.style.overflow = "";
+if (lastTrigger && typeof lastTrigger.focus === "function") {
+lastTrigger.focus();
+lastTrigger = null;
+}
+};
+document.querySelectorAll("[data-close-modal]").forEach((el) => {
+el.addEventListener("click", closeAllModals);
+});
+const projectModal = document.getElementById("project-modal");
+const modalPanel = projectModal ? projectModal.querySelector(".modal-panel") : null;
+const modalPrevProject = document.getElementById("modal-prev-project");
+const modalNextProject = document.getElementById("modal-next-project");
+const modalProjectCounter = document.getElementById("modal-project-counter");
+let currentModalKey = PROJECT_ORDER[0];
+let suppressModalClickUntil = 0;
+const renderProjectModal = (key) => {
+const data = PROJECTS[key];
+if (!data || !projectModal) return;
+currentModalKey = key;
+const list = visibleKeys.length ? visibleKeys : PROJECT_ORDER;
+const idx = Math.max(0, list.indexOf(key));
+const modalImg = document.getElementById("project-modal-img");
+modalImg.src = data.img;
+modalImg.alt = data.imageAlt;
+modalImg.width = data.width;
+modalImg.height = data.height;
+document.getElementById("project-modal-kicker").textContent = data.kicker;
+document.getElementById("project-modal-title").textContent = data.title;
+document.getElementById("project-modal-desc").textContent = data.desc;
+document.getElementById("project-modal-highlights").innerHTML = data.highlights
+.map((item) => `<span class="highlight-chip">${item}</span>`)
+.join("");
+document.getElementById("project-modal-tags").innerHTML = data.tags
+.map((tag) => `<span class="tech-tag">${tag}</span>`)
+.join("");
+document.getElementById("project-modal-features").innerHTML = data.features
+.map((f) => `<li>${f}</li>`)
+.join("");
+document.getElementById("project-modal-arch").innerHTML = data.architecture
+.map((a) => `<li>${a}</li>`)
+.join("");
+if (modalProjectCounter) {
+modalProjectCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+}
+};
+function openProjectModal(key, trigger) {
+if (!PROJECTS[key] || !projectModal) return;
+renderProjectModal(key);
+if (modalPanel) modalPanel.scrollTop = 0;
+trackEvent("project_open", { project_id: key });
+openModal(projectModal, trigger);
+}
+const stepProjectModal = (delta) => {
+if (!projectModal || projectModal.hidden) return;
+const list = visibleKeys.length ? visibleKeys : PROJECT_ORDER;
+if (!list.length) return;
+const currentIdx = list.indexOf(currentModalKey);
+const baseIdx = currentIdx === -1 ? 0 : currentIdx;
+const nextIdx = ((baseIdx + delta) % list.length + list.length) % list.length;
+const nextKey = list[nextIdx];
+renderProjectModal(nextKey);
+if (modalPanel) modalPanel.scrollTop = 0;
+};
+if (modalPrevProject) {
+modalPrevProject.addEventListener("click", () => stepProjectModal(-1));
+}
+if (modalNextProject) {
+modalNextProject.addEventListener("click", () => stepProjectModal(1));
+}
+if (projectModal && modalPanel) {
+let isModalDragging = false;
+let modalDragStartX = 0;
+let modalDragStartY = 0;
+let modalDragAxis = null;
+const resetModalDrag = () => {
+isModalDragging = false;
+modalDragAxis = null;
+modalPanel.classList.remove("is-dragging");
+};
+modalPanel.addEventListener("pointerdown", (e) => {
+if (e.pointerType === "mouse" && e.button !== 0) return;
+if (e.target.closest("a, button, input, select, textarea")) return;
+const rect = modalPanel.getBoundingClientRect();
+if (e.clientX - rect.left > modalPanel.clientWidth) return;
+isModalDragging = true;
+modalDragStartX = e.clientX;
+modalDragStartY = e.clientY;
+modalDragAxis = null;
+});
+window.addEventListener("pointermove", (e) => {
+if (!isModalDragging) return;
+const dx = e.clientX - modalDragStartX;
+const dy = e.clientY - modalDragStartY;
+if (!modalDragAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+if (Math.abs(dx) > Math.abs(dy) * 1.2) {
+modalDragAxis = "x";
+modalPanel.classList.add("is-dragging");
+} else {
+resetModalDrag();
+}
+}
+}, { passive: true });
+window.addEventListener("pointerup", (e) => {
+if (!isModalDragging) return;
+const dx = e.clientX - modalDragStartX;
+const dy = e.clientY - modalDragStartY;
+resetModalDrag();
+if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+stepProjectModal(dx < 0 ? 1 : -1);
+suppressModalClickUntil = Date.now() + 180;
+}
+});
+window.addEventListener("pointercancel", resetModalDrag);
+projectModal.addEventListener("click", (e) => {
+if (Date.now() < suppressModalClickUntil) {
+e.preventDefault();
+e.stopPropagation();
+}
+}, true);
+}
+document.addEventListener("keydown", (e) => {
+if (e.key === "Escape") {
+closeAllModals();
+setDrawerOpen(false);
+return;
+}
+if (projectModal && !projectModal.hidden) {
+if (e.key === "ArrowRight") {
+e.preventDefault();
+stepProjectModal(1);
+} else if (e.key === "ArrowLeft") {
+e.preventDefault();
+stepProjectModal(-1);
+}
+}
+});
+const FALLBACK_SVGS = {
+python: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M17.8 4c-5.8 0-5.4 2.5-5.4 2.5v2.6h5.5v.8H10.2S6.5 9.5 6.5 15.4c0 5.9 3.2 5.7 3.2 5.7h1.9v-2.7s-.1-3.2 3.1-3.2h5.4s3 0 3-2.9V7.1S23.6 4 17.8 4Zm-3 1.8a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="#3776AB"/><path d="M18.2 32c5.8 0 5.4-2.5 5.4-2.5v-2.6h-5.5v-.8h7.7s3.7.4 3.7-5.5c0-5.9-3.2-5.7-3.2-5.7h-1.9v2.7s.1 3.2-3.1 3.2h-5.4s-3 0-3 2.9v5.2S12.4 32 18.2 32Zm3-1.8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" fill="#FFD43B"/></svg>',
+c: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" fill="#283593"/><path d="M23.2 21.5a6.5 6.5 0 1 1 0-7l-2.6 1.5a3.5 3.5 0 1 0 0 4l2.6 1.5Z" fill="#E2E8F0"/></svg>',
+cpp: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" fill="#00599C"/><path d="M18.5 21.3a6.2 6.2 0 1 1 0-6.6l-2.4 1.4a3.4 3.4 0 1 0 0 3.8l2.4 1.4Z" fill="#FFFFFF"/><path d="M22.5 16.2v3.6M20.7 18h3.6M27.3 16.2v3.6M25.5 18h3.6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/></svg>',
+embeddedC: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M13 4v3M18 4v3M23 4v3M13 29v3M18 29v3M23 29v3M4 13h3M4 18h3M4 23h3M29 13h3M29 18h3M29 23h3" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><rect x="8" y="8" width="20" height="20" rx="4" fill="#1E293B" stroke="#4F7DF3" stroke-width="2"/><path d="M21.4 20.8a4.8 4.8 0 1 1 0-5.6l-1.9 1.1a2.6 2.6 0 1 0 0 3.4l1.9 1.1Z" fill="#93C5FD"/></svg>',
+ml: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><line x1="9" y1="11" x2="26" y2="9" stroke="#FDBA74" stroke-width="1.8"/><line x1="9" y1="11" x2="18" y2="26" stroke="#FB923C" stroke-width="1.8"/><line x1="26" y1="9" x2="18" y2="26" stroke="#F97316" stroke-width="1.8"/><line x1="18" y1="26" x2="28" y2="24" stroke="#FDBA74" stroke-width="1.8"/><circle cx="9" cy="11" r="4" fill="#E85D2A"/><circle cx="26" cy="9" r="3.5" fill="#F59E0B"/><circle cx="18" cy="26" r="4.2" fill="#FF6E35"/><circle cx="28" cy="24" r="2.8" fill="#FBBF24"/></svg>',
+dl: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M8 11l10-4M8 11l10 7M8 11l10 14M8 25l10-18M8 25l10-7M8 25l10 0M18 7l10 11M18 18h10M18 25l10-7" stroke="#FB923C" stroke-width="1.4" stroke-opacity="0.75"/><circle cx="8" cy="11" r="3" fill="#FF6E35"/><circle cx="8" cy="25" r="3" fill="#FF6E35"/><circle cx="18" cy="7" r="2.8" fill="#F59E0B"/><circle cx="18" cy="18" r="2.8" fill="#F59E0B"/><circle cx="18" cy="25" r="2.8" fill="#F59E0B"/><circle cx="28" cy="18" r="3.4" fill="#FDE047"/></svg>',
+vision: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 11V7h4M26 7h4v4M30 25v4h-4M10 29H6v-4" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/><path d="M6 18s4.5-7 12-7 12 7 12 7-4.5 7-12 7-12-7-12-7Z" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/><circle cx="18" cy="18" r="3.6" fill="#0EA5E9"/><circle cx="18" cy="18" r="1.4" fill="#E0F2FE"/></svg>',
+opencv: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 5a5.5 5.5 0 1 0 4.8 8.2L18 10.5V5Z" fill="#FF3D00"/><path d="M10.5 18a5.5 5.5 0 1 0 4.8 8.2L10.5 23.5V18Z" fill="#00E676"/><path d="M25.5 18a5.5 5.5 0 1 0 4.8 8.2L25.5 23.5V18Z" fill="#2979FF"/></svg>',
+yolo: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 12V7a1 1 0 0 1 1-1h5M24 6h5a1 1 0 0 1 1 1v5M30 24v5a1 1 0 0 1-1 1h-5M12 30H7a1 1 0 0 1-1-1v-5" stroke="#00D8FF" stroke-width="2.2" stroke-linecap="round"/><rect x="11" y="11" width="14" height="14" rx="2.5" stroke="#38BDF8" stroke-width="1.8" fill="#082F49"/><circle cx="18" cy="18" r="2.6" fill="#00D8FF"/></svg>',
+preprocess: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><polygon points="6,8 30,8 21,19 21,28 15,30 15,19" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="11" width="4" height="2.5" rx="1" fill="#34D399"/><rect x="16" y="11" width="4" height="2.5" rx="1" fill="#6EE7B7"/><rect x="23" y="11" width="4" height="2.5" rx="1" fill="#34D399"/></svg>',
+fastapi: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="#009688"/><polygon points="19.5,8 12.5,19.5 17.5,19.5 16,28 23.5,16.5 18.5,16.5" fill="#FFFFFF"/></svg>',
+api: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><line x1="11" y1="18" x2="25" y2="10" stroke="#818CF8" stroke-width="2"/><line x1="11" y1="18" x2="25" y2="26" stroke="#818CF8" stroke-width="2"/><circle cx="9" cy="18" r="4" fill="#6366F1"/><circle cx="26" cy="10" r="3.5" fill="#A5B4FC"/><circle cx="26" cy="26" r="3.5" fill="#38BDF8"/></svg>',
+json: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M13 7c-2.5 0-3.5 1.4-3.5 3.8v4c0 1.6-1.2 2.7-2.8 3.2 1.6.5 2.8 1.6 2.8 3.2v4c0 2.4 1 3.8 3.5 3.8" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/><path d="M23 7c2.5 0 3.5 1.4 3.5 3.8v4c0 1.6 1.2 2.7 2.8 3.2-1.6.5-2.8 1.6-2.8 3.2v4c0 2.4-1 3.8-3.5 3.8" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round"/><circle cx="18" cy="14" r="1.6" fill="#FDE68A"/><circle cx="18" cy="22" r="1.6" fill="#FDE68A"/></svg>',
+pixhawk: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="7" y="7" width="22" height="22" rx="5" fill="#1E293B" stroke="#FF5B1E" stroke-width="2"/><polygon points="18,11 23.5,24 18,20.8 12.5,24" fill="#FF5B1E"/><path d="M18 4v3M18 29v3M4 18h3M29 18h3" stroke="#FDBA74" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ardupilot: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3.5" stroke="#F59E0B" stroke-width="1.8"/><circle cx="27" cy="9" r="3.5" stroke="#F59E0B" stroke-width="1.8"/><circle cx="9" cy="27" r="3.5" stroke="#F59E0B" stroke-width="1.8"/><circle cx="27" cy="27" r="3.5" stroke="#F59E0B" stroke-width="1.8"/><line x1="11.5" y1="11.5" x2="24.5" y2="24.5" stroke="#FDE68A" stroke-width="2"/><line x1="24.5" y1="11.5" x2="11.5" y2="24.5" stroke="#FDE68A" stroke-width="2"/><circle cx="18" cy="18" r="4.2" fill="#EF4444"/></svg>',
+lidar: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="12.5" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.6"/><circle cx="18" cy="18" r="7.5" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.6"/><path d="M18 18 L27 9 A12.5 12.5 0 0 1 30.5 18 Z" fill="#38BDF8" fill-opacity="0.35"/><line x1="18" y1="18" x2="27.5" y2="8.5" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="18" r="2.6" fill="#0EA5E9"/></svg>',
+ros: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="2.6" fill="#60A5FA"/><circle cx="18" cy="10" r="2.6" fill="#93C5FD"/><circle cx="26" cy="10" r="2.6" fill="#60A5FA"/><circle cx="10" cy="18" r="2.6" fill="#93C5FD"/><circle cx="18" cy="18" r="2.6" fill="#FFFFFF"/><circle cx="26" cy="18" r="2.6" fill="#93C5FD"/><circle cx="10" cy="26" r="2.6" fill="#60A5FA"/><circle cx="18" cy="26" r="2.6" fill="#93C5FD"/><circle cx="26" cy="26" r="2.6" fill="#60A5FA"/></svg>',
+gazebo: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><polygon points="18,4 30,11 30,25 18,32 6,25 6,11" fill="#FF6B00" fill-opacity="0.18" stroke="#FF6B00" stroke-width="2"/><path d="M6 11l12 7 12-7M18 18v14" stroke="#FB923C" stroke-width="1.8"/><circle cx="18" cy="18" r="3" fill="#FF6B00"/></svg>',
+rpi: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 11c-2.5-3.2-6-2.8-6-2.8s.2 3.2 3.5 4.2" fill="#4ADE80"/><path d="M18 11c2.5-3.2 6-2.8 6-2.8s-.2 3.2-3.5 4.2" fill="#22C55E"/><rect x="10" y="12" width="16" height="17" rx="6" fill="#C51A4A"/><circle cx="15" cy="18" r="2" fill="#F43F5E"/><circle cx="21" cy="18" r="2" fill="#F43F5E"/><circle cx="18" cy="23.5" r="2" fill="#F43F5E"/></svg>',
+esp32: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="13" stroke="#E7352C" stroke-width="2.2"/><path d="M11 18a7 7 0 0 1 11.8-5" stroke="#F87171" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="18" r="4" fill="#E7352C"/><circle cx="25" cy="12" r="2" fill="#FCA5A5"/></svg>',
+arduino: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M25.5 12.5c5.8 0 5.8 11 0 11-5.8 0-9.2-11-15-11-5.8 0-5.8 11 0 11 5.8 0 9.2-11 15-11Z" stroke="#00979D" stroke-width="2.8"/><path d="M9 18h3M24 18h3M25.5 16.5v3" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round"/></svg>',
+blender: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 18h10M12 11l6 5" stroke="#EA7600" stroke-width="2.8" stroke-linecap="round"/><circle cx="20" cy="20" r="8" fill="#EA7600"/><circle cx="20" cy="20" r="4.2" fill="#FFFFFF"/><circle cx="20" cy="20" r="2.2" fill="#265787"/></svg>',
+fusion: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><polygon points="10,6 28,6 24,12 16,12 16,16 24,16 21,21 16,21 16,30 10,30" fill="#FF6D00"/><polygon points="24,12 28,6 28,12" fill="#FF9E40"/></svg>',
+onshape: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><polygon points="18,4 30,11 18,18 6,11" fill="#60A5FA"/><polygon points="6,11 18,18 18,32 6,25" fill="#2563EB"/><polygon points="30,11 30,25 18,32 18,18" fill="#10B981"/><polygon points="18,12 23,15 23,21 18,24 13,21 13,15" fill="#07090F"/></svg>',
+sql: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><ellipse cx="18" cy="9" rx="10" ry="3.8" fill="#38BDF8"/><path d="M8 9v8c0 2.1 4.5 3.8 10 3.8s10-1.7 10-3.8V9" fill="#0284C7" stroke="#7DD3FC" stroke-width="1.4"/><path d="M8 17v8c0 2.1 4.5 3.8 10 3.8s10-1.7 10-3.8v-8" fill="#0369A1" stroke="#38BDF8" stroke-width="1.4"/><rect x="9" y="19" width="18" height="8" rx="2.5" fill="#07090F" fill-opacity="0.82"/><text x="18" y="25" text-anchor="middle" font-family="monospace" font-size="6.5" font-weight="700" fill="#7DD3FC">SQL</text></svg>'
+};
+const CORE_SKILLS = [
+{
+label: "Python",
+detail: "Python",
+meta: "Core language",
+color: "#3776AB",
+img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+fallback: "python"
+},
+{
+label: "C",
+detail: "C",
+meta: "Systems language",
+color: "#A8B9CC",
+img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
+fallback: "c"
+},
+{
+label: "C++",
+detail: "C++",
+meta: "Systems & robotics",
+color: "#00599C",
+img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg",
+fallback: "cpp"
+},
+{
+label: "Embedded C",
+detail: "Embedded C",
+meta: "Microcontroller firmware",
+color: "#4F7DF3",
+fallback: "embeddedC"
+},
+{
+label: "Machine Learning",
+detail: "Machine Learning fundamentals",
+meta: "Applied ML",
+color: "#E85D2A",
+fallback: "ml"
+},
+{
+label: "Deep Learning",
+detail: "Deep Learning fundamentals",
+meta: "Neural networks",
+color: "#FF6E35",
+fallback: "dl"
+},
+{
+label: "OpenCV",
+detail: "OpenCV",
+meta: "Frame & vision pipeline",
+color: "#5C3EE8",
+img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg",
+fallback: "opencv"
+},
+{
+label: "YOLOv5",
+detail: "YOLOv5",
+meta: "Edge object detection",
+color: "#00D8FF",
+img: "https://cdn.simpleicons.org/yolo/00D8FF",
+fallback: "yolo"
+},
+{
+label: "Pixhawk",
+detail: "Pixhawk",
+meta: "Autopilot hardware",
+color: "#FF5B1E",
+fallback: "pixhawk"
+},
+{
+label: "ArduPilot",
+detail: "ArduPilot",
+meta: "Autonomous navigation",
+color: "#F59E0B",
+fallback: "ardupilot"
+},
+{
+label: "RPLIDAR",
+detail: "RPLIDAR",
+meta: "2D laser scanning",
+color: "#38BDF8",
+fallback: "lidar"
+},
+{
+label: "ROS 2 Humble",
+detail: "Basic ROS 2 Humble",
+meta: "Robotics middleware",
+color: "#60A5FA",
+img: "https://cdn.simpleicons.org/ros/60A5FA",
+fallback: "ros"
+},
+{
+label: "Gazebo",
+detail: "Basic Gazebo",
+meta: "Robot simulation",
+color: "#FF6B00",
+fallback: "gazebo"
+},
+{
+label: "Raspberry Pi 4",
+detail: "Raspberry Pi 4",
+meta: "Edge SBC compute",
+color: "#C51A4A",
+img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/raspberrypi/raspberrypi-original.svg",
+fallback: "rpi"
+},
+{
+label: "ESP32",
+detail: "ESP32",
+meta: "Connected MCU",
+color: "#E7352C",
+img: "https://cdn.simpleicons.org/espressif/E7352C",
+fallback: "esp32"
+},
+{
+label: "Arduino",
+detail: "Arduino",
+meta: "Embedded prototyping",
+color: "#00979D",
+img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/arduino/arduino-original.svg",
+fallback: "arduino"
+},
+{
+label: "Blender",
+detail: "Blender",
+meta: "3D modelling & animation",
+color: "#EA7600",
+img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg",
+fallback: "blender"
+},
+{
+label: "Fusion 360",
+detail: "Fusion 360",
+meta: "Parametric 3D CAD",
+color: "#FF6D00",
+fallback: "fusion"
+},
+{
+label: "Onshape",
+detail: "Onshape",
+meta: "Cloud CAD assemblies",
+color: "#3B82F6",
+fallback: "onshape"
+},
+{
+label: "SQL",
+detail: "Basic SQL knowledge from coursework",
+meta: "Relational queries",
+color: "#38BDF8",
+fallback: "sql"
+}
+];
+const skillsGrid = document.getElementById("skills-screen-grid");
+const skillInspectorName = document.getElementById("skill-inspector-name");
+const skillInspectorMeta = document.getElementById("skill-inspector-meta");
+const defaultMetaText = `${CORE_SKILLS.length} tools & technologies`;
+let activeSkillLabel = null;
+const setDefaultInspector = () => {
+if (skillInspectorName) skillInspectorName.textContent = "Hover an icon to inspect";
+if (skillInspectorMeta) skillInspectorMeta.textContent = defaultMetaText;
+};
+const inspectSkill = (skill) => {
+if (skillInspectorName) skillInspectorName.textContent = skill.detail;
+if (skillInspectorMeta) skillInspectorMeta.textContent = skill.meta;
+};
+if (skillsGrid) {
+skillsGrid.innerHTML = "";
+CORE_SKILLS.forEach((skill) => {
+const tile = document.createElement("button");
+tile.className = "skill-tile";
+tile.type = "button";
+tile.style.setProperty("--skill", skill.color);
+tile.dataset.skill = skill.label;
+tile.setAttribute("aria-label", skill.detail);
+const iconWrap = document.createElement("span");
+iconWrap.className = "skill-tile__icon";
+if (skill.img) {
+const img = document.createElement("img");
+img.alt = skill.label;
+img.loading = "eager";
+img.decoding = "async";
+img.referrerPolicy = "no-referrer";
+img.addEventListener("error", () => {
+iconWrap.innerHTML = FALLBACK_SVGS[skill.fallback] || "";
+});
+img.src = skill.img;
+iconWrap.appendChild(img);
+} else {
+iconWrap.innerHTML = FALLBACK_SVGS[skill.fallback] || "";
+}
+const nameEl = document.createElement("span");
+nameEl.className = "skill-tile__name";
+nameEl.textContent = skill.label;
+tile.append(iconWrap, nameEl);
+tile.addEventListener("pointerenter", () => inspectSkill(skill));
+tile.addEventListener("focus", () => inspectSkill(skill));
+tile.addEventListener("click", () => {
+const wasActive = tile.classList.contains("is-active");
+skillsGrid.querySelectorAll(".skill-tile.is-active").forEach((el) => {
+el.classList.remove("is-active");
+});
+if (wasActive) {
+activeSkillLabel = null;
+setDefaultInspector();
+} else {
+tile.classList.add("is-active");
+activeSkillLabel = skill.label;
+inspectSkill(skill);
+}
+});
+skillsGrid.appendChild(tile);
+});
+skillsGrid.addEventListener("pointerleave", () => {
+const pinned = CORE_SKILLS.find((s) => s.label === activeSkillLabel);
+if (pinned) {
+inspectSkill(pinned);
+} else {
+setDefaultInspector();
+}
+});
+setDefaultInspector();
+}
+const monitorRunway = document.getElementById("monitor-runway");
+const monitorRig = document.getElementById("monitor-rig");
+if (monitorRunway && monitorRig) {
+let currentD = 0;
+let targetD = 0;
+let monitorRaf = null;
+const computeMonitorTarget = () => {
+const rect = monitorRunway.getBoundingClientRect();
+const vh = window.innerHeight || 900;
+const raw = ((rect.top + rect.height * 0.5) - vh * 0.52) / (vh * 0.65);
+return Math.min(1, Math.max(-1, raw));
+};
+const applyMonitorPose = (d) => {
+const absD = Math.abs(d);
+let signed = 0;
+if (absD >= 0.28) {
+const ramp = (absD - 0.28) / 0.72;
+const eased = ramp * ramp * (3 - 2 * ramp);
+signed = Math.sign(d) * eased;
+}
+const mag = Math.abs(signed);
+const sc = 1 - mag * 0.14;
+const tz = -mag * 95;
+const rx = signed * 11;
+const ry = -signed * 5;
+const op = 1 - mag * 0.28;
+monitorRig.style.transform = `perspective(1800px) translate3d(0, 0, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+monitorRig.style.opacity = op.toFixed(3);
+};
+const resetMonitorPose = () => {
+if (monitorRaf) {
+cancelAnimationFrame(monitorRaf);
+monitorRaf = null;
+}
+monitorRig.style.transform = "";
+monitorRig.style.opacity = "";
+};
+const tickMonitor = () => {
+if (reducedMotion || window.innerWidth <= 900) {
+resetMonitorPose();
+return;
+}
+currentD += (targetD - currentD) * 0.16;
+if (Math.abs(targetD - currentD) < 0.0005) {
+currentD = targetD;
+applyMonitorPose(currentD);
+monitorRaf = null;
+return;
+}
+applyMonitorPose(currentD);
+monitorRaf = requestAnimationFrame(tickMonitor);
+};
+const scheduleMonitorUpdate = () => {
+if (reducedMotion || window.innerWidth <= 900) {
+resetMonitorPose();
+return;
+}
+targetD = computeMonitorTarget();
+if (!monitorRaf) {
+monitorRaf = requestAnimationFrame(tickMonitor);
+}
+};
+if (reducedMotion || window.innerWidth <= 900) {
+resetMonitorPose();
+} else {
+currentD = computeMonitorTarget();
+targetD = currentD;
+applyMonitorPose(currentD);
+}
+window.addEventListener("scroll", scheduleMonitorUpdate, { passive: true });
+window.addEventListener("resize", scheduleMonitorUpdate);
+}
+if (!reducedMotion && "IntersectionObserver" in window) {
+const revealTargets = document.querySelectorAll(
+".section-header-split, .exp-card, .workshop-card, .workflow-col, .contact-form, .stat-block"
+);
+document.documentElement.classList.add("reveal-ready");
+const revealObserver = new IntersectionObserver(
+(entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+entry.target.classList.add("is-revealed");
+revealObserver.unobserve(entry.target);
+}
+});
+},
+{ threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+);
+revealTargets.forEach((el) => {
+el.classList.add("reveal");
+const rect = el.getBoundingClientRect();
+if (rect.top < window.innerHeight * 0.95) {
+el.classList.add("is-revealed");
+} else {
+revealObserver.observe(el);
+}
+});
+}
+const contactName = document.getElementById("contact-name");
+const contactEmail = document.getElementById("contact-email");
+const contactType = document.getElementById("contact-type");
+const contactLocation = document.getElementById("contact-location");
+const contactDetails = document.getElementById("contact-details");
+const formFeedback = document.getElementById("form-feedback");
+const contactForm = document.getElementById("contact-form");
+const contactSubmitBtn = document.getElementById("contact-submit-btn");
+if (contactForm) {
+contactForm.addEventListener("submit", async (e) => {
+e.preventDefault();
+const honeypot = contactForm.querySelector('input[name="_gotcha"]');
+if (honeypot && honeypot.value.trim()) return;
+const name = (contactName?.value || "").trim();
+const email = (contactEmail?.value || "").trim();
+const type = contactType?.value || "Engineering Inquiry";
+const location = (contactLocation?.value || "").trim();
+const details = (contactDetails?.value || "").trim();
+if (!name || !email || !details) {
+if (formFeedback) {
+formFeedback.classList.add("is-error");
+formFeedback.textContent = "Please fill in your name, email address, and project/role details.";
+}
+return;
+}
+const subject = `[Portfolio] ${type} — ${name}`;
+const lines = [
+`Name: ${name}`,
+`Reply Email: ${email}`,
+`Inquiry Type: ${type}`,
+location ? `Location / Timeline: ${location}` : null,
+"",
+"Details:",
+details
+].filter((line) => line !== null);
+const submitLabelEl = contactSubmitBtn ? contactSubmitBtn.querySelector("span") : null;
+const origLabel = submitLabelEl ? submitLabelEl.textContent : "Send message";
+if (contactSubmitBtn) contactSubmitBtn.disabled = true;
+if (submitLabelEl) submitLabelEl.textContent = "Sending\u2026";
+if (formFeedback) {
+formFeedback.classList.remove("is-error");
+formFeedback.textContent = "";
+}
+const endpoint = contactForm.dataset.endpoint || "https://formsubmit.co/ajax/patelatharv30@gmail.com";
+const controller = "AbortController" in window ? new AbortController() : null;
+const timerId = controller ? setTimeout(() => controller.abort(), 7000) : null;
+try {
+const res = await fetch(endpoint, {
+method: "POST",
+signal: controller ? controller.signal : undefined,
+headers: {
+"Content-Type": "application/json",
+"Accept": "application/json"
+},
+body: JSON.stringify({
+name,
+email,
+inquiry_type: type,
+timeline: location || "Not specified",
+message: details,
+_subject: subject
+})
+});
+if (timerId) clearTimeout(timerId);
+const payload = await res.json().catch(() => ({}));
+if (!res.ok || payload.success === "false" || payload.success === false) {
+throw new Error("Submit rejected");
+}
+trackEvent("contact_submit", { inquiry_type: type, status: "sent" });
+contactForm.innerHTML = `
+<div class="contact-success-box" role="status" aria-live="polite">
+<h3>Message sent</h3>
+<p>Thanks \u2014 I reply within 24 hours.</p>
+</div>
+`;
+} catch {
+if (timerId) clearTimeout(timerId);
+trackEvent("contact_submit", { inquiry_type: type, status: "fallback_mailto" });
+if (contactSubmitBtn) contactSubmitBtn.disabled = false;
+if (submitLabelEl) submitLabelEl.textContent = origLabel;
+if (formFeedback) {
+formFeedback.classList.add("is-error");
+formFeedback.textContent = "Something failed. Email me at patelatharv30@gmail.com.";
+}
+window.location.href = `mailto:patelatharv30@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+}
+});
+}
+})();
