@@ -8,8 +8,6 @@
      ------------------------------------------------------------------------ */
   const PROJECT_ORDER = ["rover", "resumetailor", "yolov5", "smartemail", "ros2", "cad"];
 
-  const DRIVE_CERTS_URL = "https://drive.google.com/drive/folders/1HKdfVrPZ0YUi7do05Kct_CpVnqLmh3Po?usp=sharing";
-
   const PROJECTS = {
     rover: {
       featured: true,
@@ -250,82 +248,6 @@
         "3D Modelling & Animation: Scene composition, shading, and motion in Blender.",
         "Hardware Prep: Iterative design aligned with physical prototyping needs."
       ]
-    }
-  };
-
-  const CERTIFICATE_PROOFS = [
-    { label: "NPTEL – Machine Learning", file: "Introduction To Machine Learning - IITKGP.pdf", type: "pdf" },
-    { label: "NPTEL – Deep Learning for Visual Computing", file: "Deep Learning For Visual Computing.pdf", type: "pdf" },
-    { label: "NPTEL – Robotics", file: "Robotics.pdf", type: "pdf" },
-    { label: "NPTEL – Drone Systems & Control", file: "Drone Systems and Control.pdf", type: "pdf" },
-    { label: "Coursera – Deep Learning Specialization", file: "Deep Learning Coursera.pdf", type: "pdf" },
-    { label: "NPTEL Believer Star", file: "NPTEL BELIEVERS.jpg", type: "img" },
-    { label: "NPTEL Motivated Learner Star", file: "NPTELSS1260101272.jpg", type: "img" },
-    { label: "Microrobotics", file: "Microrobotics.pdf", type: "pdf" },
-    { label: "Digital Land Surveying & Mapping", file: "Digital Land Surveying and Mapping (DLS&M).pdf", type: "pdf" },
-    { label: "Remote Sensing Principles", file: "Remote Sensing_ Principles and Applications.pdf", type: "pdf" },
-    { label: "Decarbonization of Buildings", file: "Architectural Approaches to Decarbonization of Buildings.pdf", type: "pdf" },
-    { label: "NIT Hamirpur Workshop (2024)", file: "nit_hamirpur_workshop_2024.pdf", type: "pdf" },
-    { label: "ML Training & Internship", file: "training and internship ml.pdf", type: "pdf" },
-    { label: "Rover & Drones Workshop", file: "workshop on rover and drones.jpg", type: "img" }
-  ];
-
-  const CREDENTIALS = {
-    acehack: {
-      badge: "Winner Tier · National Hackathon",
-      title: "AceHack 5.0 — Runner-up",
-      meta: "Top 2 among 200+ participants · 36-hour national offline hackathon",
-      desc: "Achieved Runner-up placement (Top 2 out of 200+ participants) at AceHack 5.0, recognized in the Algorand Technologies Bharat Track.",
-      points: [
-        "Competed across a 36-hour offline national engineering sprint.",
-        "Recognized under the Algorand Technologies Bharat Track.",
-        "Demonstrated rapid prototyping, technical execution, and pitch delivery under time constraints."
-      ]
-    },
-    patent: {
-      badge: "Intellectual Property · Robotics",
-      title: "Patent Filed — Autonomous Agricultural Rover",
-      meta: "App. No. 202511110757 · Filed 13/11/2025 · Krashak Innovative Solutions",
-      desc: "Patent application 202511110757 (filed 13/11/2025 by Krashak Innovative Solutions; FER completed, examination undergoing) for the Autonomous Agricultural Fertilizer Rover.",
-      points: [
-        "Application No. 202511110757 · Filing Date: 13/11/2025 · Status: FER completed, examination undergoing.",
-        "Integrates Pixhawk rover control, ArduPilot, GPS/IMU, and LiDAR sensing.",
-        "Covers autonomous waypoint navigation and precision fertilizer application workflows."
-      ]
-    },
-    "krashak-rnd": {
-      badge: "R&D Grant Support",
-      title: "Krashak Innovative Solutions R&D",
-      meta: "Chief Technology Officer · Mar 2024 — Nov 2025 · Bikaner, Rajasthan",
-      desc: "Contributed to technical planning and communication for an agricultural robotics R&D initiative at Krashak Innovative Solutions, associated with IIT Kharagpur and IIT Hyderabad R&D grant support.",
-      points: [
-        "Led technical contributions across agricultural robotics, embedded programming, mechanical design, and computer vision.",
-        "Worked with Pixhawk, ArduPilot, GPS/IMU, LiDAR-related sensing, and embedded platforms during rover development and testing.",
-        "Supported workshops and knowledge-sharing covering robotics, AI/ML, and drone systems."
-      ]
-    },
-    "gec-bikaner": {
-      badge: "Institutional Honor & NPTEL Stars",
-      title: "GEC Bikaner Recognition & 2× NPTEL Star",
-      meta: "B.Tech Civil Engineering · Expected 2027 · CGPA 7.7/10",
-      desc: "Recognized by Government Engineering College Bikaner for innovation in robotics and autonomous-systems integration, alongside 2-time NPTEL Star honors.",
-      points: [
-        "2-time NPTEL Star: NPTEL Believer and NPTEL Motivated Learner.",
-        "Class XII: Mary Gardiner Convent School (2023, 81%) · Class X: City Montessori School (2021, 93%).",
-        "Maintained a 7.7/10 CGPA while serving as CTO at Krashak Innovative Solutions."
-      ]
-    },
-    certifications: {
-      badge: "14 Verified Certificate Proofs",
-      title: "Certifications, NPTEL Stars & Workshop Proofs",
-      meta: "View directly below or open the Google Drive folder",
-      desc: "All verified certificates from NPTEL, Coursera, workshops, and technical training are archived locally for instant preview right here on the site.",
-      points: [
-        "NPTEL: Machine Learning, Deep Learning for Visual Computing, Robotics, Drone Systems & Control, Microrobotics.",
-        "Coursera: Deep Learning Specialization · NPTEL Stars: Believer & Motivated Learner.",
-        "Civil & Mapping: Digital Land Surveying & Mapping, Remote Sensing Principles, Decarbonization of Buildings."
-      ],
-      showProofs: true
     }
   };
 
@@ -695,67 +617,8 @@
     }
   });
 
-  const certModal = document.getElementById("cert-modal");
-  const certProofSection = document.getElementById("cert-proof-section");
-  const certProofPills = document.getElementById("cert-proof-pills");
-  const certProofViewer = document.getElementById("cert-proof-viewer");
-  const certDriveLink = document.getElementById("cert-drive-link");
-
-  const showCertificateProof = (proof) => {
-    if (!certProofViewer || !proof) return;
-    const fileUrl = `assets/certificates/${encodeURIComponent(proof.file)}`;
-    certProofViewer.hidden = false;
-    if (proof.type === "img") {
-      certProofViewer.innerHTML = `<img class="cert-proof-img" src="${fileUrl}" alt="${proof.label}" />`;
-    } else {
-      certProofViewer.innerHTML = `<iframe class="cert-proof-frame" src="${fileUrl}" title="${proof.label}"></iframe>`;
-    }
-  };
-
-  document.querySelectorAll("[data-cert]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const data = CREDENTIALS[btn.dataset.cert];
-      if (!data || !certModal) return;
-      document.getElementById("cert-modal-badge").textContent = data.badge;
-      document.getElementById("cert-modal-title").textContent = data.title;
-      document.getElementById("cert-modal-meta").textContent = data.meta;
-      document.getElementById("cert-modal-desc").textContent = data.desc;
-      document.getElementById("cert-modal-points").innerHTML = data.points
-        .map((p) => `<li>${p}</li>`)
-        .join("");
-
-      if (certProofSection && certProofPills && certProofViewer) {
-        if (data.showProofs) {
-          certProofSection.hidden = false;
-          if (certDriveLink) {
-            certDriveLink.href = DRIVE_CERTS_URL;
-            certDriveLink.hidden = false;
-          }
-          certProofPills.innerHTML = CERTIFICATE_PROOFS
-            .map((proof, idx) => `<button class="cert-proof-pill ${idx === 0 ? "is-active" : ""}" type="button" data-proof-idx="${idx}">${proof.label}</button>`)
-            .join("");
-          showCertificateProof(CERTIFICATE_PROOFS[0]);
-          certProofPills.querySelectorAll(".cert-proof-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-              const p = CERTIFICATE_PROOFS[Number(pill.dataset.proofIdx)];
-              certProofPills.querySelectorAll(".cert-proof-pill").forEach((el) => el.classList.toggle("is-active", el === pill));
-              showCertificateProof(p);
-            });
-          });
-        } else {
-          certProofSection.hidden = true;
-          certProofViewer.hidden = true;
-          certProofViewer.innerHTML = "";
-          if (certDriveLink) certDriveLink.hidden = true;
-        }
-      }
-
-      openModal(certModal, btn);
-    });
-  });
-
   /* ------------------------------------------------------------------------
-     5. 3D Studio Monitor — 25 Core Skills Grid & Scroll-Zoom Rig
+     5. Decorative Desktop Studio Monitor — Matching Semantic Tool Icons
      ------------------------------------------------------------------------ */
   const FALLBACK_SVGS = {
     python: '<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M17.8 4c-5.8 0-5.4 2.5-5.4 2.5v2.6h5.5v.8H10.2S6.5 9.5 6.5 15.4c0 5.9 3.2 5.7 3.2 5.7h1.9v-2.7s-.1-3.2 3.1-3.2h5.4s3 0 3-2.9V7.1S23.6 4 17.8 4Zm-3 1.8a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="#3776AB"/><path d="M18.2 32c5.8 0 5.4-2.5 5.4-2.5v-2.6h-5.5v-.8h7.7s3.7.4 3.7-5.5c0-5.9-3.2-5.7-3.2-5.7h-1.9v2.7s.1 3.2-3.1 3.2h-5.4s-3 0-3 2.9v5.2S12.4 32 18.2 32Zm3-1.8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" fill="#FFD43B"/></svg>',
@@ -832,13 +695,6 @@
       fallback: "dl"
     },
     {
-      label: "Computer Vision",
-      detail: "Computer Vision",
-      meta: "Visual perception",
-      color: "#38BDF8",
-      fallback: "vision"
-    },
-    {
       label: "OpenCV",
       detail: "OpenCV",
       meta: "Frame & vision pipeline",
@@ -855,34 +711,12 @@
       fallback: "yolo"
     },
     {
-      label: "Data Preprocessing",
-      detail: "Data preprocessing fundamentals",
-      meta: "Feature & data prep",
-      color: "#10B981",
-      fallback: "preprocess"
-    },
-    {
       label: "FastAPI",
       detail: "FastAPI",
       meta: "Python web APIs",
       color: "#009688",
       img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
       fallback: "fastapi"
-    },
-    {
-      label: "API Integration",
-      detail: "API integration concepts",
-      meta: "Backend workflows",
-      color: "#6366F1",
-      fallback: "api"
-    },
-    {
-      label: "JSON / CSV",
-      detail: "JSON/CSV handling",
-      meta: "Structured data",
-      color: "#F59E0B",
-      img: "https://cdn.simpleicons.org/json/F59E0B",
-      fallback: "json"
     },
     {
       label: "Pixhawk",

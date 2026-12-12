@@ -806,7 +806,32 @@ textarea {
 
 .credentials-stats .stat-label {
   margin-top: 6px;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
+}
+
+.credentials-stats .stat-label a,
+.exp-card__link {
+  color: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-callout {
+  margin-top: 20px;
+  padding: 20px 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--glass-line);
+  border-left: 3px solid var(--accent);
+  background: rgba(14, 17, 25, 0.84);
+  backdrop-filter: blur(12px);
+}
+
+.story-callout p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--text-main);
+  max-width: 920px;
 }
 
 /* ---------- Shared Section Typography ---------- */
@@ -1260,10 +1285,17 @@ textarea {
 }
 
 .exp-card__org {
-  margin: 0 0 18px;
+  margin: 0 0 8px;
   font-size: 0.94rem;
   font-weight: 600;
   color: var(--text-muted);
+}
+
+.exp-card__scope {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-subtle);
 }
 
 .exp-card__list {
@@ -1420,6 +1452,183 @@ textarea {
   margin: 24px 0 0;
   font-size: 0.9rem;
   color: var(--text-muted);
+}
+
+.skills-semantic {
+  margin-bottom: 36px;
+}
+
+.skills-semantic__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.skill-groups {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-card);
+  background: rgba(14, 17, 25, 0.84);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.skill-groups > div {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: baseline;
+  padding: 16px 24px;
+}
+
+.skill-groups > div + div {
+  border-top: 1px solid var(--glass-line);
+}
+
+.skill-groups dt {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.skill-groups dd {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--text-main);
+}
+
+.now-section {
+  padding: 20px 0 8px;
+}
+
+.now-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--glass-line);
+  background: rgba(14, 17, 25, 0.84);
+  backdrop-filter: blur(12px);
+}
+
+.now-card__kicker {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(79, 125, 243, 0.16);
+  border: 1px solid rgba(79, 125, 243, 0.34);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cobalt-glow);
+}
+
+.now-card p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+.now-card p strong {
+  color: var(--text-main);
+}
+
+/* Proof Archive Page */
+.proof-page {
+  padding: 48px 0 80px;
+}
+
+.proof-page__head {
+  margin-bottom: 36px;
+}
+
+.proof-page__head h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.proof-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.proof-item {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 22px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--glass-line);
+  background: rgba(14, 17, 25, 0.86);
+  backdrop-filter: blur(12px);
+}
+
+.proof-item:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(232, 93, 42, 0.25);
+}
+
+.proof-item--no-thumb {
+  grid-template-columns: 1fr;
+}
+
+.proof-item__thumb {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  background: #080a10;
+}
+
+.proof-item__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.proof-item__body h2 {
+  margin: 0 0 8px;
+  font-size: 1.32rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.proof-item__meta {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--accent-soft);
+}
+
+.proof-item__body p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+.proof-item__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 /* ---------- 6. 3D Scroll-Zoom Studio Monitor Tech Stack ---------- */
@@ -2340,7 +2549,18 @@ textarea {
   }
 }
 
+@media (max-width: 1024px) {
+  .monitor-desktop-only {
+    display: none !important;
+  }
+}
+
 @media (max-width: 900px) {
+  .skill-groups > div,
+  .proof-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
   .nav-links {
     display: none;
   }

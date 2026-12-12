@@ -84,6 +84,7 @@
               <li><a href="#experience">Experience</a></li>
               <li><a href="#tech-stack">Stack</a></li>
               <li><a href="#workflow">Pipeline</a></li>
+              <li><a href="proof.html">Proof</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
 
@@ -129,6 +130,7 @@
           <li><a href="#experience" data-close-drawer>Experience</a></li>
           <li><a href="#tech-stack" data-close-drawer>Stack</a></li>
           <li><a href="#workflow" data-close-drawer>Pipeline</a></li>
+          <li><a href="proof.html" data-close-drawer>Proof</a></li>
           <li><a href="#contact" data-close-drawer>Contact</a></li>
         </ul>
         <div class="mobile-drawer__actions">
@@ -205,38 +207,48 @@
           </div>
 
           <div class="brands-strip__pills">
-            <button class="credential-pill credential-pill--winner" type="button" data-cert="acehack">
+            <a class="credential-pill credential-pill--winner" href="proof.html#acehack">
               <span class="credential-pill__title">AceHack 5.0 &mdash; Runner-up</span>
-              <span class="credential-pill__badge">View</span>
-            </button>
-            <button class="credential-pill" type="button" data-cert="patent">
-              <span class="credential-pill__title">Patent Filed &mdash; Agri-Rover</span>
-              <span class="credential-pill__badge">View</span>
-            </button>
-            <button class="credential-pill" type="button" data-cert="krashak-rnd">
-              <span class="credential-pill__title">Krashak Innovative Solutions R&amp;D</span>
-              <span class="credential-pill__badge">View</span>
-            </button>
-            <button class="credential-pill" type="button" data-cert="gec-bikaner">
-              <span class="credential-pill__title">GEC Bikaner &amp; 2&times; NPTEL Star</span>
-              <span class="credential-pill__badge">View</span>
-            </button>
-            <button class="credential-pill" type="button" data-cert="certifications">
-              <span class="credential-pill__title">Certificates &amp; Proofs (14)</span>
-              <span class="credential-pill__badge">View</span>
-            </button>
+              <span class="credential-pill__badge">Proof</span>
+            </a>
+            <a class="credential-pill" href="proof.html#patent">
+              <span class="credential-pill__title">Patent Filed (202511110757)</span>
+              <span class="credential-pill__badge">Proof</span>
+            </a>
+            <a class="credential-pill" href="proof.html#krashak">
+              <span class="credential-pill__title">CTO, Krashak (2024&ndash;25)</span>
+              <span class="credential-pill__badge">Proof</span>
+            </a>
+            <a class="credential-pill" href="proof.html#nptel">
+              <span class="credential-pill__title">2&times; NPTEL Star</span>
+              <span class="credential-pill__badge">Proof</span>
+            </a>
+            <a class="credential-pill" href="proof.html#nit-hamirpur">
+              <span class="credential-pill__title">NIT Hamirpur FDP</span>
+              <span class="credential-pill__badge">Proof</span>
+            </a>
+            <a class="credential-pill" href="proof.html#resumetailor">
+              <span class="credential-pill__title">AI Resume Tailor</span>
+              <span class="credential-pill__badge">Proof</span>
+            </a>
           </div>
         </div>
 
         <div class="container credentials-stats" aria-label="Key milestones">
-          <div class="stat-block">
+          <div class="stat-block reveal">
             <div class="stat-value">Top 2 / 200+</div>
-            <p class="stat-label">AceHack 5.0 Runner-up &bull; 36-hour national hackathon, Algorand Bharat Track &amp; Krashak Innovative Solutions R&amp;D.</p>
+            <p class="stat-label">AceHack 5.0 Runner-up &bull; 36-hour national hackathon, Algorand Bharat Track &bull; <a href="proof.html#acehack">See proof</a>.</p>
           </div>
-          <div class="stat-block">
+          <div class="stat-block reveal">
             <div class="stat-value">B.Tech &rsquo;27</div>
             <p class="stat-label">Civil Engineering at GEC Bikaner (CGPA 7.7/10) &bull; Former CTO at Krashak Innovative Solutions.</p>
           </div>
+        </div>
+
+        <div class="container story-callout">
+          <p>
+            I study civil engineering and build robotics. That combination is why the agri-rover work fits: I can read a site, model the chassis, wire the sensors, and write the mission code.
+          </p>
         </div>
       </section>
 
@@ -295,84 +307,112 @@
           </div>
 
           <div class="experience-grid">
-            <article class="exp-card exp-card--featured">
+            <article class="exp-card exp-card--featured reveal">
               <div class="exp-card__top">
                 <span class="exp-card__date">MAR 2024 &mdash; NOV 2025 &middot; BIKANER, RAJASTHAN</span>
                 <span class="exp-card__badge exp-card__badge--accent">Robotics Leadership</span>
               </div>
               <h3>Chief Technology Officer</h3>
-              <p class="exp-card__org">Krashak Innovative Solutions</p>
+              <p class="exp-card__org">Krashak Innovative Solutions &middot; <a class="exp-card__link" href="proof.html#krashak">See R&amp;D proof</a></p>
+              <p class="exp-card__scope">Technical lead for an early-stage agri-robotics team spanning CAD modeling, Pixhawk/ArduPilot firmware, and rover prototyping.</p>
               <ul class="exp-card__list">
-                <li>Contributed to an agricultural robotics system across robotics, embedded programming, mechanical design and computer vision.</li>
-                <li>Worked with Pixhawk, ArduPilot, GPS/IMU, LiDAR-related sensing and embedded platforms during rover development and testing.</li>
-                <li>Contributed to technical planning and communication for an initiative associated with IIT Kharagpur and IIT Hyderabad R&amp;D grant support.</li>
-                <li>Supported workshops and knowledge-sharing covering robotics, AI/ML and drone systems.</li>
+                <li>Engineered the autonomous fertilizer rover; <b>patent application 202511110757 filed 13/11/2025</b> (FER completed, examination undergoing).</li>
+                <li>Built waypoint mission planning in <b>ArduPilot on Pixhawk</b>, validating autonomous movement across on-field rover test runs.</li>
+                <li>Integrated <b>GPS/IMU telemetry with RPLIDAR</b> sensing across embedded control and obstacle-awareness pipelines.</li>
+                <li>Authored technical documentation for an agricultural robotics R&amp;D initiative associated with <b>IIT Kharagpur and IIT Hyderabad</b> grant support.</li>
+                <li>Ran <b>2 hands-on workshops</b> covering Pixhawk 4 unmanned vehicles/drones (1-week) and applied Machine Learning (45-day program).</li>
               </ul>
             </article>
 
-            <article class="exp-card">
+            <article class="exp-card reveal">
               <div class="exp-card__top">
                 <span class="exp-card__date">21 MAY 2026 &mdash; 30 SEP 2026 &middot; DELHI, INDIA</span>
                 <span class="exp-card__badge">Civil &amp; Site Ops</span>
               </div>
               <h3>Site Supervisor Intern</h3>
-              <p class="exp-card__org">SAH Consultants LLP</p>
+              <p class="exp-card__org">SAH Consultants LLP &middot; <a class="exp-card__link" href="proof.html#sah">See role note</a></p>
               <ul class="exp-card__list">
-                <li>Supported day-to-day site supervision and monitored ongoing construction activities.</li>
-                <li>Coordinated with site personnel to follow work progress and communicate site-level observations.</li>
-                <li>Assisted with work-status tracking and basic site documentation.</li>
+                <li>Monitored daily site construction activities to check physical execution against schedule requirements.</li>
+                <li>Coordinated with on-site crews to track work progress and communicate field observations.</li>
+                <li>Maintained daily progress logs and structured work-status documentation.</li>
               </ul>
             </article>
           </div>
 
           <!-- Workshops & Leadership Strip -->
           <div class="workshops-grid" aria-label="Workshops and leadership">
-            <article class="workshop-card">
-              <span class="workshop-card__tag">1-Week Workshop &middot; Conducted &amp; Coordinated</span>
+            <article class="workshop-card reveal">
+              <span class="workshop-card__tag">1-Week Workshop &middot; Sept 3&ndash;10, 2025 &middot; GEC Bikaner</span>
               <h3>Innovation with Unmanned Vehicles and Drones</h3>
-              <p>Led hands-on sessions covering UAV architecture, flight-controller workflows, and autonomous drone concepts.</p>
+              <p>Coordinated and taught hands-on sessions covering Pixhawk 4 flight controllers, rover/drone systems, C programming, and Arduino communication protocols (<a class="exp-card__link" href="proof.html#krashak">Ref. ECB/ETC/03a/153</a>).</p>
             </article>
-            <article class="workshop-card">
-              <span class="workshop-card__tag">45-Day Workshop &middot; Conducted &amp; Coordinated</span>
+            <article class="workshop-card reveal">
+              <span class="workshop-card__tag">45-Day Program &middot; Conducted &amp; Coordinated</span>
               <h3>Problem Solving with Machine Learning</h3>
-              <p>Coordinated a 45-day applied machine learning program focused on Python, data preprocessing, and model building.</p>
+              <p>Coordinated a 45-day applied machine learning program focused on Python workflows, data preprocessing, and model evaluation.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 5. 3D Studio Monitor Scroll Runway -->
-      <section id="tech-stack" class="palette-section">
-        <div class="container monitor-runway" id="monitor-runway">
-          <div class="monitor-sticky">
-            <div class="monitor-head">
+      <!-- 5. Semantic Skills List + Decorative Desktop Monitor -->
+      <section id="tech-stack" class="palette-section" aria-labelledby="skills-h">
+        <div class="container">
+          <div id="skills" class="skills-semantic">
+            <div class="skills-semantic__head">
               <div class="badge-pill badge-pill--cobalt">
                 <span class="kicker-dot kicker-dot--cobalt" aria-hidden="true"></span>
                 <span>Tech Stack</span>
               </div>
-              <h2 class="section-title monitor-title">
+              <h2 id="skills-h" class="section-title monitor-title">
                 Tools I <em class="serif-em">build with</em>
               </h2>
-              <p class="section-hint">Scroll to bring the display closer, then hover any icon to reveal its name.</p>
             </div>
 
-            <div class="monitor-rig" id="monitor-rig">
-              <div class="monitor-bezel">
-                <div class="monitor-camera-dot" aria-hidden="true"></div>
-                <div class="monitor-screen">
-                  <div id="skills-screen-grid" class="skills-monitor-grid" aria-label="Technical skills"></div>
-                  <div class="monitor-screen__bar">
-                    <span id="skill-inspector-name">Hover an icon to inspect</span>
-                    <span id="skill-inspector-meta">25 tools &amp; technologies</span>
+            <dl class="skill-groups">
+              <div>
+                <dt>Robotics</dt>
+                <dd>Pixhawk &middot; ArduPilot &middot; GPS &middot; IMU &middot; RPLIDAR &middot; ROS 2 Humble (basic) &middot; Gazebo (basic) &middot; URDF/Xacro</dd>
+              </div>
+              <div>
+                <dt>Embedded</dt>
+                <dd>Raspberry Pi 4 &middot; ESP32 &middot; Arduino &middot; C &middot; C++ &middot; Embedded C &middot; UART &middot; I2C &middot; SPI &middot; PWM</dd>
+              </div>
+              <div>
+                <dt>AI / Vision</dt>
+                <dd>Python &middot; YOLOv5 &middot; OpenCV &middot; Machine Learning &middot; Deep Learning &middot; NumPy &middot; Pandas</dd>
+              </div>
+              <div>
+                <dt>Design</dt>
+                <dd>Fusion 360 &middot; Onshape &middot; Blender</dd>
+              </div>
+              <div>
+                <dt>Web / Ops</dt>
+                <dd>FastAPI &middot; React &middot; TypeScript &middot; SQL / SQLite &middot; Docker &middot; Linux &middot; Git</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="monitor-runway monitor-desktop-only" id="monitor-runway" aria-hidden="true">
+            <div class="monitor-sticky">
+              <div class="monitor-rig" id="monitor-rig">
+                <div class="monitor-bezel">
+                  <div class="monitor-camera-dot"></div>
+                  <div class="monitor-screen">
+                    <div id="skills-screen-grid" class="skills-monitor-grid"></div>
+                    <div class="monitor-screen__bar">
+                      <span id="skill-inspector-name">Hover an icon to inspect</span>
+                      <span id="skill-inspector-meta">25 tools &amp; technologies</span>
+                    </div>
+                  </div>
+                  <div class="monitor-chin">
+                    <span class="monitor-led"></span>
                   </div>
                 </div>
-                <div class="monitor-chin">
-                  <span class="monitor-led" aria-hidden="true"></span>
+                <div class="monitor-stand">
+                  <div class="monitor-stand__neck"></div>
+                  <div class="monitor-stand__base"></div>
                 </div>
-              </div>
-              <div class="monitor-stand" aria-hidden="true">
-                <div class="monitor-stand__neck"></div>
-                <div class="monitor-stand__base"></div>
               </div>
             </div>
           </div>
@@ -472,6 +512,18 @@
             <span class="kicker-dot kicker-dot--cobalt" aria-hidden="true"></span>
             <span>Every prototype bridges mechanical CAD, embedded firmware, and Python AI workflows—verified through physical or simulated testing.</span>
           </p>
+        </div>
+      </section>
+
+      <!-- Now Block -->
+      <section class="now-section" aria-label="Current status">
+        <div class="container">
+          <div class="now-card">
+            <span class="now-card__kicker">Now</span>
+            <p>
+              <strong>Now</strong> &mdash; Finishing B.Tech coursework at GEC Bikaner and sharpening autonomous field robotics, edge vision, and local-LLM Python tooling. Available for internships from January 2027.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -615,30 +667,6 @@
             <a class="pill-btn" href="#contact" data-close-modal>Discuss this project</a>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Credential / Recognition Modal -->
-  <div id="cert-modal" class="modal" hidden>
-    <div class="modal__backdrop" data-close-modal></div>
-    <div class="cert-modal-panel" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
-      <button class="modal-close" type="button" data-close-modal aria-label="Close credential modal">&times;</button>
-      <span id="cert-modal-badge" class="cert-badge">Credential</span>
-      <h3 id="cert-modal-title">Credential Details</h3>
-      <p id="cert-modal-meta" class="cert-meta"></p>
-      <p id="cert-modal-desc" class="cert-desc"></p>
-      <ul id="cert-modal-points" class="cert-points"></ul>
-
-      <div id="cert-proof-section" class="cert-proof-section" hidden>
-        <p class="cert-proof-label">Select a certificate below to view the proof directly:</p>
-        <div id="cert-proof-pills" class="cert-proof-pills"></div>
-        <div id="cert-proof-viewer" class="cert-proof-viewer" hidden></div>
-      </div>
-
-      <div class="cert-modal-panel__footer">
-        <a id="cert-drive-link" class="pill-btn" href="https://drive.google.com/drive/folders/1HKdfVrPZ0YUi7do05Kct_CpVnqLmh3Po?usp=sharing" target="_blank" rel="noopener noreferrer" hidden>Open Drive Folder</a>
-        <button class="pill-btn pill-btn--accent" type="button" data-close-modal>Done</button>
       </div>
     </div>
   </div>
