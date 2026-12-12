@@ -18,7 +18,7 @@
       title: "Autonomous Agricultural Fertilizer Rover (Patent Filed)",
       category: "robotics",
       img: "assets/project-fertilizer-rover.jpg",
-      alt: "Autonomous Agricultural Fertilizer Rover studio render showing Pixhawk, GPS mast and LiDAR scan rings",
+      alt: "Autonomous agricultural fertilizer rover chassis with Pixhawk flight controller, GPS mast, and LiDAR mounted on the front",
       desc: "Patent-filed autonomous agricultural rover integrating Pixhawk, ArduPilot, GPS/IMU and LiDAR-related sensing—validated through field testing of waypoint-based movement and mission-planning workflows.",
       highlights: [
         "Patent Filed",
@@ -210,11 +210,12 @@
     patent: {
       badge: "Intellectual Property · Robotics",
       title: "Patent Filed — Autonomous Agricultural Rover",
-      meta: "Krashak Innovative Solutions · Agricultural Robotics",
-      desc: "Patent filed for the Autonomous Agricultural Fertilizer Rover concept integrating autonomous navigation and precision sensing.",
+      meta: "App. No. 202511110757 · Filed 13/11/2025 · Krashak Innovative Solutions",
+      desc: "Patent application 202511110757 (filed 13/11/2025 by Krashak Innovative Solutions; FER completed, examination undergoing) for the Autonomous Agricultural Fertilizer Rover.",
       points: [
-        "Integrates Pixhawk flight/rover control, ArduPilot, GPS/IMU, and LiDAR-related sensing.",
-        "Covers autonomous mission-planning and agricultural field-application workflows."
+        "Application No. 202511110757 · Filing Date: 13/11/2025 · Status: FER completed, examination undergoing.",
+        "Integrates Pixhawk rover control, ArduPilot, GPS/IMU, and LiDAR sensing.",
+        "Covers autonomous waypoint navigation and precision fertilizer application workflows."
       ]
     },
     "krashak-rnd": {
@@ -1066,7 +1067,7 @@
 
       if (skill.img) {
         const img = document.createElement("img");
-        img.alt = "";
+        img.alt = skill.label;
         img.loading = "eager";
         img.decoding = "async";
         img.referrerPolicy = "no-referrer";
@@ -1203,12 +1204,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Scroll Reveal Animations
+     6. Scroll Reveal Animations (Fail-Open: visible unless .reveal-ready active)
      ------------------------------------------------------------------------ */
   if (!reducedMotion && "IntersectionObserver" in window) {
     const revealTargets = document.querySelectorAll(
-      ".section-header-split, .project-card, .exp-card, .workshop-card, .workflow-col, .contact-form, .stat-block"
+      ".section-header-split, .exp-card, .workshop-card, .workflow-col, .contact-form, .stat-block"
     );
+    document.documentElement.classList.add("reveal-ready");
+
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1218,17 +1221,22 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
     );
 
     revealTargets.forEach((el) => {
-      el.classList.add("reveal-ready");
-      revealObserver.observe(el);
+      el.classList.add("reveal");
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add("is-revealed");
+      } else {
+        revealObserver.observe(el);
+      }
     });
   }
 
   /* ------------------------------------------------------------------------
-     7. Request Resume Shortcut, Copy Email & Mailto Contact Form
+     7. Tailored Resume Shortcut, Copy Email & Mailto Contact Form
      ------------------------------------------------------------------------ */
   const contactSection = document.getElementById("contact");
   const contactName = document.getElementById("contact-name");
@@ -1238,19 +1246,23 @@
   const contactDetails = document.getElementById("contact-details");
   const formFeedback = document.getElementById("form-feedback");
 
-  const resumeModal = document.getElementById("resume-modal");
-  const resumePdfFrame = document.getElementById("resume-pdf-frame");
-
-  document.querySelectorAll(".js-request-resume").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (resumeModal && resumePdfFrame) {
-        if (!resumePdfFrame.getAttribute("src")) {
-          resumePdfFrame.setAttribute("src", "assets/Atharv_Patel_Resume.pdf");
-        }
-        openModal(resumeModal, btn);
+  const tailoredResumeBtn = document.getElementById("tailored-resume-btn");
+  if (tailoredResumeBtn) {
+    tailoredResumeBtn.addEventListener("click", () => {
+      if (contactType) contactType.value = "Resume Request";
+      if (contactDetails && !contactDetails.value.trim()) {
+        contactDetails.value = "Requesting a tailored resume version for [Role / Company].";
+      }
+      if (formFeedback) {
+        formFeedback.textContent = "Pre-filled inquiry for a tailored resume. Add your name and email above, or use the direct Resume (PDF) link.";
+      }
+      if (contactName) {
+        contactName.focus();
+      } else if (contactSection) {
+        contactSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
       }
     });
-  });
+  }
 
   const copyBtn = document.getElementById("copy-email-btn");
   if (copyBtn) {
